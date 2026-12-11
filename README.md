@@ -29,17 +29,6 @@ Site tamamen statiktir ve **GitHub Pages** üzerinde doğrudan yayınlanabilir (
 | 19 | [Özet ve kubectl Cheat Sheet](content/19-ozet-ve-cheatsheet.md) | Tüm komutlar ve altın kurallar |
 | Ek | [Kaynak Videolar ve Kapsam Matrisi](content/20-kaynaklar-kapsam-matrisi.md) | Her video bölümünün rehberdeki karşılığı |
 
-## Kaynak videolar
-
-| # | Video | Kanal | Süre |
-|---|---|---|---|
-| 1 | [Kubernetes Simply Explained](https://www.youtube.com/watch?v=Xv9dnKHO8tg) | TechWorld with Nana | 4:13 |
-| 2 | [Kubernetes Explained for Beginners](https://www.youtube.com/watch?v=o2zAj8WRNIY) | Anton Putra | 24:46 |
-| 3 | [Kubernetes Zero to Hero: The Complete Beginner's Guide (2025 Edition)](https://www.youtube.com/watch?v=MTHGoGUFpvE) | Alta3 Research | 2:50:07 |
-| 4 | [Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]](https://www.youtube.com/watch?v=X48VuDVv0do) | TechWorld with Nana | 3:36:55 |
-
-Videolardan alınan ekran görüntüleri eğitim amacıyla, kaynak ve zaman damgası belirtilerek kullanılmıştır; tüm hakları ilgili içerik üreticilerine aittir.
-
 ## Site özellikleri
 
 - Daraltılabilir kenar çubuğu (bölümler + alt başlıklar), mobil uyumlu
@@ -101,12 +90,12 @@ Markdown kuralları:
 
 ## GitHub Pages'te yayınlamak
 
-1. GitHub'da yeni bir depo oluşturun (ör. `kubernetes-turkce-rehber`) ve bu klasörü push edin:
+1. GitHub'da yeni bir depo oluşturun (ör. `k8s-tutorial`) ve bu klasörü push edin:
    ```bash
-   git remote add origin https://github.com/<kullanıcı>/kubernetes-turkce-rehber.git
+   git remote add origin https://github.com/<kullanıcı>/k8s-tutorial.git
    git push -u origin main
    ```
 2. Depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch**, **Branch: `main` / `(root)`** seçip kaydedin.
-3. Birkaç dakika sonra site `https://<kullanıcı>.github.io/kubernetes-turkce-rehber/` adresinde yayında olur.
+3. Birkaç dakika sonra site `https://<kullanıcı>.github.io/k8s-tutorial/` adresinde yayında olur.
 
 Tüm bağlantılar göreli olduğu için alt dizinde (proje sayfası) sorunsuz çalışır.
