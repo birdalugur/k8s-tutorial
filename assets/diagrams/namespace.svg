@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" role="img" aria-label="Namespace yapısı">
+<title>Namespace yapısı</title>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="sgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker><marker id="st" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker></defs>
+<rect x="0" y="0" width="1100" height="580" rx="16" fill="#ffffff"/>
+<text x="550.0" y="38" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" font-weight="700" text-anchor="middle">Namespace: Cluster İçinde Sanal Cluster'lar</text>
+<text x="550.0" y="62" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" font-weight="normal" text-anchor="middle">Adlar namespace içinde benzersizdir; namespace'ler bir güvenlik sınırı değildir</text>
+<rect x="30" y="85" width="800" height="470" rx="14" fill="#fbfcff" stroke="#326ce5" stroke-width="1.5" stroke-dasharray="6 4" opacity="1"/>
+<text x="44" y="105" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#326ce5" font-weight="700" text-anchor="start">KUBERNETES CLUSTER</text>
+<rect x="50" y="120" width="180" height="80" rx="10" fill="#e8f0fe" stroke="#326ce5" stroke-width="1.5" opacity="1"/>
+<text x="140.0" y="156.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">default</text>
+<text x="140.0" y="174.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">başlangıçta her şey buraya</text>
+<rect x="243" y="120" width="180" height="80" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="1.5" opacity="1"/>
+<text x="333.0" y="156.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">kube-system</text>
+<text x="333.0" y="174.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">sistem süreçleri — dokunmayın</text>
+<rect x="436" y="120" width="180" height="80" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="1.5" opacity="1"/>
+<text x="526.0" y="156.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">kube-public</text>
+<text x="526.0" y="174.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">herkese açık cluster bilgisi</text>
+<rect x="629" y="120" width="180" height="80" rx="10" fill="#eceff1" stroke="#546e7a" stroke-width="1.5" opacity="1"/>
+<text x="719.0" y="156.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">kube-node-lease</text>
+<text x="719.0" y="174.9" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">node heartbeat'leri</text>
+<rect x="50" y="225" width="365" height="310" rx="14" fill="#f6fbf6" stroke="#2e7d32" stroke-width="1.5" opacity="1"/>
+<text x="64" y="245" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#2e7d32" font-weight="700" text-anchor="start">namespace: app</text>
+<rect x="70" y="260" width="150" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" opacity="1"/>
+<text x="145.0" y="286.475" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Deployment</text>
+<text x="145.0" y="304.975" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">webapp</text>
+<rect x="245" y="250" width="150" height="80" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.5" opacity="1"/>
+<text x="320.0" y="270.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">ConfigMap</text>
+<text x="320.0" y="288.725" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">db_url:</text>
+<text x="320.0" y="304.725" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">mongodb-service</text>
+<text x="320.0" y="320.725" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">.database</text>
+<rect x="70" y="350" width="150" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" opacity="1"/>
+<text x="145.0" y="376.475" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Secret</text>
+<text x="145.0" y="394.975" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">db-secret</text>
+<rect x="245" y="350" width="150" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" opacity="1"/>
+<text x="320.0" y="376.475" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Service</text>
+<text x="320.0" y="394.975" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">webapp</text>
+<text x="232" y="450" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">ConfigMap/Secret başka namespace'ten</text>
+<text x="232" y="468" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">kullanılamaz → her namespace'te kendi kopyası</text>
+<rect x="445" y="225" width="365" height="310" rx="14" fill="#fbf7fd" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="459" y="245" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6a1b9a" font-weight="700" text-anchor="start">namespace: database</text>
+<rect x="465" y="260" width="150" height="60" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="540.0" y="286.475" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Service</text>
+<text x="540.0" y="304.975" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">mongodb-service</text>
+<rect x="640" y="260" width="150" height="60" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="715.0" y="286.475" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Deployment</text>
+<text x="715.0" y="304.975" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">mongodb</text>
+<line x1="617" y1="290" x2="638" y2="290" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ap)"/>
+<line x1="397" y1="290" x2="463" y2="290" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="465" y="345" width="325" height="70" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.5" opacity="1"/>
+<text x="627.5" y="367.55" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">DNS adı: service-adı.namespace</text>
+<text x="627.5" y="386.55" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">mongodb-service.database</text>
+<text x="627.5" y="403.55" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">(.svc.cluster.local)</text>
+<text x="627" y="460" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">Service'lere namespace'ler arasında</text>
+<text x="627" y="478" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">DNS ile erişilebilir</text>
+<rect x="855" y="85" width="215" height="470" rx="14" fill="#fffaf3" stroke="#ef6c00" stroke-width="1.5" stroke-dasharray="6 4" opacity="1"/>
+<text x="869" y="105" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#ef6c00" font-weight="700" text-anchor="start">NAMESPACE'E AİT DEĞİL</text>
+<rect x="875" y="125" width="175" height="54" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="962.5" y="156.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Node</text>
+<rect x="875" y="197" width="175" height="54" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="962.5" y="228.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">PersistentVolume</text>
+<rect x="875" y="269" width="175" height="54" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="962.5" y="300.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">StorageClass</text>
+<rect x="875" y="341" width="175" height="54" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="962.5" y="372.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">Namespace</text>
+<rect x="875" y="413" width="175" height="54" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="962.5" y="444.725" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="600" text-anchor="middle">ClusterRole</text>
+<text x="962" y="520" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">kubectl api-resources</text>
+<text x="962" y="538" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">--namespaced=false</text>
+</svg>

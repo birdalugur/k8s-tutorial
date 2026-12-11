@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service ve Cluster İçi Ağ — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 14</span><h1 id="service-podlara-kararli-erisim">Service: Pod'lara Kararlı Erişim<a class="headerlink" href="#service-podlara-kararli-erisim" title="Permanent link">#</a></h1>
+<p>Pod'lar sürekli doğar ve ölür; her yeni pod <strong>yeni bir IP adresi</strong> alır. Peki web uygulaması veritabanını nasıl bulur, kullanıcılar uygulamaya nasıl ulaşır? Bu bölüm Kubernetes networking'inin kalbini anlatıyor: <strong>Service</strong>.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a></li><li><a href="#service-nedir">Service nedir?</a></li><li><a href="#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a></li><li><a href="#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a></li><li><a href="#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a></li><li><a href="#service-turleri">Service türleri</a></li></ul></div>
+
+<h2 id="problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir<a class="headerlink" href="#problem-ip-adresleri-hareketli-bir-hedeftir" title="Permanent link">#</a></h2>
+<p>Her pod kendi <strong>dahili IP adresini</strong> alır. Ama pod'lar <strong>ephemeral</strong>'dır: sık sık gelip giderler. Pod yeniden başladığında veya eskisi ölüp yerine yenisi geldiğinde <strong>yeni bir IP adresi</strong> alır. Deployment ölçeklendikçe, pod'lar silindikçe IP adresleri sürekli değişir. Pod IP'lerini doğrudan kullanmak mantıksızdır: her pod yeniden oluşturulduğunda ayarları güncellemek zorunda kalırdınız.</p>
+<p>Pod IP'leri nereden gelir? Cluster'daki <strong>her worker node'a dahili bir IP aralığı</strong> atanır (ör. node1 → <code>10.2.1.x</code>, node2 → <code>10.2.2.x</code>); pod, başladığı node'un aralığından bir IP alır.</p>
+<pre><code class="language-bash">kubectl get pod -o wide     # IP ve NODE sütunlarıyla
+# NAME                 READY  STATUS   IP          NODE
+# webapp-...-kqfql     1/1    Running  10.244.0.5  node1
+# webapp-...-9wbjs     1/1    Running  10.244.0.6  node1
+</code></pre>
+<h2 id="service-nedir">Service nedir?<a class="headerlink" href="#service-nedir" title="Permanent link">#</a></h2>
+<p><strong>Service</strong>, pod gibi bir Kubernetes bileşenidir ama bir <strong>process değildir</strong>; bir IP adresini temsil eden bir <strong>soyutlama katmanıdır</strong>. Bir grup pod'un önünde durur ve şunları sağlar:</p>
+<ol>
+<li><strong>Kararlı (stable/static) bir IP adresi</strong>: pod ölse bile değişmez. Service'in ve pod'un yaşam döngüleri birbirine bağlı değildir.</li>
+<li><strong>Kararlı bir DNS adı</strong>: cluster'ın kendi DNS'i, Service'in adını onun IP'sine çözer. Uygulamalar birbirlerini <strong>adla</strong> bulur.</li>
+<li><strong>Load balancing</strong>: Bir mikroservisin veya MySQL'in 3 replikası olduğunda Service her isteği alır ve pod'lardan birine iletir. İstemciler her pod'u tek tek çağırmak yerine tek bir sabit adresi çağırır.</li>
+<li><strong>Gevşek bağlılık (loose coupling)</strong>: hem cluster içi iletişim için hem de dış dünyadan (tarayıcı istekleri) gelen trafik için.</li>
+</ol>
+<figure><img src="../assets/frames/v2-service-cluster-dns.jpg" alt="Web uygulaması veritabanını IP ile değil mongodb adıyla arar; cluster DNS bu adı Service'in cluster IP'sine çevirir ve Service isteği o anda veritabanını çalıştıran pod'a iletir." loading="lazy"><figcaption>Web uygulaması veritabanını IP ile değil mongodb adıyla arar; cluster DNS bu adı Service'in cluster IP'sine çevirir ve Service isteği o anda veritabanını çalıştıran pod'a iletir.<span class="figsrc">Kaynak: Video 2 — Anton Putra, “Kubernetes Explained for Beginners”, 08:35</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb          # cluster DNS'teki ad: diğer pod'lar &quot;mongodb&quot; diye bağlanır
+spec:
+  selector:
+    app: mongodb         # bu label'a sahip pod'lara trafik gönder
+  ports:
+  - protocol: TCP
+    port: 27017          # Service'in portu
+    targetPort: 27017    # pod/container'ın portu
+</code></pre>
+<h2 id="service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod'lara ve hangi porta iletir?<a class="headerlink" href="#service-hangi-podlara-ve-hangi-porta-iletir" title="Permanent link">#</a></h2>
+<h3 id="selector-ve-endpoints">selector ve endpoints<a class="headerlink" href="#selector-ve-endpoints" title="Permanent link">#</a></h3>
+<p>Service, üye pod'larını (<strong>endpoint pod'larını</strong>) <code>selector</code> ile belirler: pod'ların taşıması gereken label'ların key-value listesi. Service, <strong>selector'daki label'ların hepsine</strong> (yalnızca birine değil) sahip olan pod'ları eşleştirir. Örneğin bir Deployment <code>app: my-app</code> ve <code>type: microservice</code> label'lı 3 replika oluşturuyorsa ve Service selector'ı bu iki label'ı içeriyorsa, üç pod'un hepsi endpoint olarak kaydedilir. Label'lar ve selector'ların ayrıntısı <a href="06-labels-selectors.html">Bölüm 6</a>'da.</p>
+<p>Kubernetes bir Service oluşturduğunda, <strong>aynı adla bir Endpoints nesnesi</strong> de oluşturur ve hangi pod'ların Service'in üyesi olduğunu bununla takip eder. Bu dinamiktir: yeni bir pod replikası oluştuğunda veya bir pod öldüğünde endpoint listesi güncellenir.</p>
+<figure><img src="../assets/frames/v2-service-endpoints.jpg" alt="Service webapp, cluster IP'si 10.99.216.68 olan kararlı bir adres sunar; endpoint listesinde yalnızca Ready olan iki pod'un IP'si (10.244.0.5, 10.244.0.6) bulunur." loading="lazy"><figcaption>Service webapp, cluster IP'si 10.99.216.68 olan kararlı bir adres sunar; endpoint listesinde yalnızca Ready olan iki pod'un IP'si (10.244.0.5, 10.244.0.6) bulunur.<span class="figsrc">Kaynak: Video 2 — Anton Putra, “Kubernetes Explained for Beginners”, 22:35</span></figcaption></figure>
+<pre><code class="language-bash">kubectl describe service mongodb    # Selector, TargetPort ve Endpoints alanları
+kubectl get endpoints mongodb
+kubectl get pod -o wide             # endpoint IP'lerinin doğru pod'lara ait olduğunu doğrulayın
+</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Yalnızca Ready pod'lar endpoint olur</p>
+<p>Readiness probe'u başarısız olan bir pod endpoint listesinden çıkarılır ve trafik almaz (<a href="10-probes.html">Bölüm 10</a>).</p>
+</div>
+<h3 id="port-ve-targetport">port ve targetPort<a class="headerlink" href="#port-ve-targetport" title="Permanent link">#</a></h3>
+<ul>
+<li><strong><code>targetPort</code></strong>: İsteğin iletileceği <strong>pod üzerindeki port</strong>. Keyfi değildir: container içindeki uygulamanın <strong>dinlediği porta</strong> eşleşmelidir (NGINX için 80; bu "taşa yazılmıştır").</li>
+<li><strong><code>port</code></strong>: <strong>Service'in kendi portu</strong>. Keyfidir; istediğiniz değeri verebilirsiniz. Service'in IP'sine bu porttan gelen istekler <code>targetPort</code>'a eşlenir.</li>
+</ul>
+<p>Bir pod'da birden çok container olduğunda hangi container'a ulaşacağınızı bu eşleme belirler:</p>
+<figure><img src="../assets/frames/v3-port-targetport.jpg" alt="port/targetPort eşlemesi: demo-svc'nin 3423 portu pod'daki Nginx container'ının 80 portuna, 4444 portu ise aynı pod'daki Webby container'ının 8888 portuna gider." loading="lazy"><figcaption>port/targetPort eşlemesi: demo-svc'nin 3423 portu pod'daki Nginx container'ının 80 portuna, 4444 portu ise aynı pod'daki Webby container'ının 8888 portuna gider.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 2:32:30</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: demo-svc
+spec:
+  selector:
+    dem: pods
+  ports:
+  - name: nginx
+    protocol: TCP
+    port: 3423
+    targetPort: 80
+  - name: webby
+    protocol: TCP
+    port: 4444
+    targetPort: 8888
+</code></pre>
+<h3 id="multi-port-service">Multi-port Service<a class="headerlink" href="#multi-port-service" title="Permanent link">#</a></h3>
+<p>Bir MongoDB pod'unda veritabanı container'ının (27017) yanında Prometheus için metrik toplayan bir <strong>mongodb-exporter</strong> container'ı (9216) çalıştığını düşünün. Service iki farklı isteği karşılamalıdır: veritabanına konuşmak isteyen istemciler ve exporter'a konuşmak isteyen Prometheus. Service'te <strong>iki port</strong> açılır.</p>
+<figure><img src="../assets/frames/v4-multi-port-service.jpg" alt="Multi-port Service: tek bir ClusterIP Service, 27017 portunu mongo-db uygulamasına, 9216 portunu Prometheus'un kazıdığı mongo-db exporter'ına yönlendirir." loading="lazy"><figcaption>Multi-port Service: tek bir ClusterIP Service, 27017 portunu mongo-db uygulamasına, 9216 portunu Prometheus'un kazıdığı mongo-db exporter'ına yönlendirir.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 3:26:30</span></figcaption></figure>
+<pre><code class="language-yaml">  ports:
+  - name: mongodb
+    protocol: TCP
+    port: 27017
+    targetPort: 27017
+  - name: mongodb-exporter
+    protocol: TCP
+    port: 9216
+    targetPort: 9216
+</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Birden çok port varsa adlandırın</p>
+<p>Tek port varsa <code>name</code> isteğe bağlıdır ("anonim" bırakabilirsiniz). <strong>Birden çok port tanımlıyorsanız her birine ad vermeniz zorunludur.</strong></p>
+</div>
+<h2 id="kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service'ler perde arkasında nasıl çalışır?<a class="headerlink" href="#kube-proxy-serviceler-perde-arkasinda-nasil-calisir" title="Permanent link">#</a></h2>
+<p>Service bir process değilse trafiği kim yönlendirir? <strong>kube-proxy</strong>. kubelet gibi o da <strong>cluster'daki her node'da</strong> çalışır ve Service'lerin hangi pod IP'lerine işaret ettiğini bildiği yönlendirme tablolarına (iptables) erişir.</p>
+<figure><img src="../assets/frames/v3-kube-proxy-tablolari.jpg" alt="Her node'daki kube-proxy aynı Service tablosuna sahiptir: &quot;Zombie&quot; Service'i üç pod IP'sine (10.1.3.1, 10.1.3.2, 10.1.2.1) işaret eder. node-3'teki bir pod, node-2'deki bir pod'a yönlendirilebilir." loading="lazy"><figcaption>Her node'daki kube-proxy aynı Service tablosuna sahiptir: &quot;Zombie&quot; Service'i üç pod IP'sine (10.1.3.1, 10.1.3.2, 10.1.2.1) işaret eder. node-3'teki bir pod, node-2'deki bir pod'a yönlendirilebilir.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 2:39:30</span></figcaption></figure>
+<ul>
+<li>Bir pod "zombie" Service'ine ulaşmak istediğinde kube-proxy tablosuna bakar ve Service'in işaret ettiği <strong>üç IP</strong>'den birini seçer.</li>
+<li>Seçim varsayılan olarak <strong>round robin</strong> (veya rastgele) yapılır: son seferinde <code>10.1.3.1</code>'e gönderdiyse bu sefer <code>10.1.3.2</code>'ye gönderir. Bu nedenle Service'in <strong>rastgele bir pod seçen bir load balancer</strong> olduğunu söyleriz.</li>
+<li>kube-proxy seçim yapmadan önce pod'un <strong>sağlıklı</strong> olduğundan emin olur: pod hâlâ <code>ContainerCreating</code>'de veya hata veriyorsa atlanır ve sıradakine geçilir.</li>
+<li><strong>Tüm node'lardaki tablolar aynıdır.</strong> 1 node da olsa 50 node da olsa, hangi kube-proxy'ye giderseniz gidin aynı yönlendirme bilgisine erişirsiniz.</li>
+<li>Pod'un hangi node'da olduğu <strong>önemli değildir</strong>: node-3'teki bir pod node-2'deki bir pod'la konuşabilir. Pod'lar zaten kaotik biçimde oluşturulup yok edildiği için "bu pod benimle aynı node'da mı?" diye düşünmeye vakit yoktur.</li>
+</ul>
+<h2 id="uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod'dan pod'a iletişim<a class="headerlink" href="#uygulamali-kubectl-expose-ve-poddan-poda-iletisim" title="Permanent link">#</a></h2>
+<p>Service'i manifest yerine tek bir komutla da oluşturabilirsiniz:</p>
+<pre><code class="language-bash">kubectl expose deployment demo-deploy --port=80   # ClusterIP Service oluşturur (adı: demo-deploy)
+kubectl get svc
+kubectl get pods -o wide
+watch kubectl describe service demo-deploy        # Endpoints: 3 pod IP'si
+</code></pre>
+<p>Şimdi Deployment'ı ölçekleyip Service'i izleyin:</p>
+<pre><code class="language-bash">kubectl scale deployment demo-deploy --replicas=1    # Service otomatik olarak tek IP'yi izler
+kubectl scale deployment demo-deploy --replicas=10   # 10 endpoint IP'si
+</code></pre>
+<p>Pod'lar ne kadar kaotik oluşup yok olsa da tüm değişen IP adreslerinin arasında <strong>Service'in IP'si ve adı sabit kalır</strong>: uygulamanızın konuşacağı nokta budur.</p>
+<p>Diğer pod'lardan erişimi deneyelim. <code>busybox</code> image'ı <code>wget</code>/<code>curl</code> gibi komutları çalıştırmanıza izin verir:</p>
+<pre><code class="language-bash">kubectl run client --image=busybox -- sleep 3600
+kubectl exec -it client -- wget -qO- demo-deploy    # Service adıyla!
+# &lt;title&gt;Welcome to nginx!&lt;/title&gt; ...
+</code></pre>
+<p>Pod'dan pod'a iletişim kurduk: <code>client</code>, Service adı (<code>demo-deploy</code>) üzerinden NGINX pod'larından <code>index.html</code>'i indirdi. Şu an cluster'daki <strong>her pod</strong> bunu yapabilir. Bu "barış ve sevgi" tablosu bir güvenlik kabusudur; buna <a href="16-network-policy.html">Bölüm 16</a>'da NetworkPolicy ile çözüm getireceğiz.</p>
+<h2 id="service-turleri">Service türleri<a class="headerlink" href="#service-turleri" title="Permanent link">#</a></h2>
+<p><code>spec.type</code> dört farklı davranış seçer. Her tür <strong>bir öncekinin üzerine inşa edilir</strong>: LoadBalancer ⊃ NodePort ⊃ ClusterIP.</p>
+<figure><img src="../assets/diagrams/service-tipleri.svg" alt="Service türleri: ClusterIP, Headless, NodePort ve LoadBalancer" loading="lazy"><figcaption>Service türleri: ClusterIP, Headless, NodePort ve LoadBalancer<span class="figsrc">Özel diyagram</span></figcaption></figure>
+<h3 id="clusterip-varsayilan">ClusterIP (varsayılan)<a class="headerlink" href="#clusterip-varsayilan" title="Permanent link">#</a></h3>
+<p>En yaygın türdür ve <code>type</code> belirtmezseniz otomatik olarak seçilir. <strong>Yalnızca cluster içinden</strong> erişilebilir; dış trafik doğrudan bir ClusterIP Service'e ulaşamaz. Buna "<strong>internal service</strong>" da denir.</p>
+<p>Tipik akış: Tarayıcıdan gelen istek <strong>Ingress</strong> tarafından karşılanır; Ingress kuralları isteği Service <strong>adıyla</strong> bir Service'e iletir; DNS çözümlemesi bu adı Service'in IP'sine eşler; Service isteği endpoint pod'lardan birine <code>targetPort</code> üzerinden gönderir. Mikroservis de veritabanıyla yine bir ClusterIP Service üzerinden konuşur (ör. <code>mongodb-service</code> → MongoDB pod'larından biri).</p>
+<h3 id="headless-service">Headless Service<a class="headerlink" href="#headless-service" title="Permanent link">#</a></h3>
+<p>Her istek Service'in endpoint'lerinden <strong>rastgele</strong> birine gider. Peki bir istemci <strong>belirli bir pod'la</strong> doğrudan konuşmak isterse veya endpoint pod'ların Service üzerinden geçmeden <strong>birbirleriyle</strong> doğrudan iletişim kurması gerekirse?</p>
+<p>Bunun en yaygın kullanım senaryosu <strong>stateful uygulamalardır</strong> (<a href="13-statefulset.html">Bölüm 13</a>): MySQL'de yalnızca master yazar, worker'lar senkronize olmak için master'a bağlanmalıdır; yeni bir worker, veriyi klonlamak için doğrudan <strong>en son worker'a</strong> bağlanır.</p>
+<p>Bir istemcinin pod IP'lerini öğrenmesi için iki yol vardır:</p>
+<ol>
+<li>Kubernetes API server'ını çağırıp pod listesini almak. Ama bu uygulamanızı Kubernetes API'sine fazla bağlar ve her bağlantı için tüm listeyi çekmek verimsizdir.</li>
+<li><strong>DNS lookup</strong> ile. Normalde bir Service için DNS sorgusu <strong>tek bir IP</strong> döner: Service'in cluster IP'si. Ama Service oluştururken <strong><code>clusterIP: None</code></strong> ayarlarsanız, DNS sunucusu <strong>pod IP'lerini</strong> döner. İstemci basit bir DNS sorgusuyla Service'in üyesi olan pod'ların IP'lerini alır ve istediği pod'a (veya hepsine) bağlanır.</li>
+</ol>
+<figure><img src="../assets/frames/v4-headless-service.jpg" alt="Headless Service: clusterIP: None ayarlandığında Kubernetes Service'e bir cluster IP atamaz ve DNS doğrudan pod IP'lerini döner." loading="lazy"><figcaption>Headless Service: clusterIP: None ayarlandığında Kubernetes Service'e bir cluster IP atamaz ve DNS doğrudan pod IP'lerini döner.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 3:30:00</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service-headless
+spec:
+  clusterIP: None          # headless!
+  selector:
+    app: mongodb
+  ports:
+  - protocol: TCP
+    port: 27017
+    targetPort: 27017
+</code></pre>
+<p><code>kubectl get svc</code> çıktısında headless Service'in <code>CLUSTER-IP</code> sütununda <code>None</code> görünür. Stateful uygulamalarda genellikle <strong>iki Service yan yana</strong> bulunur: olağan load balancing için normal bir ClusterIP Service ve master'a doğrudan yazma veya pod'ların veri senkronizasyonu için bir headless Service.</p>
+<h3 id="nodeport">NodePort<a class="headerlink" href="#nodeport" title="Permanent link">#</a></h3>
+<p><code>type: NodePort</code>, <strong>her worker node'da sabit bir port</strong> üzerinden erişilebilen bir Service oluşturur. ClusterIP'nin aksine dış trafiğe açıktır: tarayıcı isteği Ingress yerine doğrudan <strong>worker node'un IP'si ve nodePort</strong>'una gelir. Cluster dışından <strong>kubectl kullanmadan</strong> erişim sağlayan en ilkel Service türüdür.</p>
+<figure><img src="../assets/frames/v4-nodeport-yaml.jpg" alt="NodePort Service: nodePort 30008 node'da, port 3200 Service'in ClusterIP'sinde, targetPort 3000 pod'da açıktır. nodePort değeri 30000-32767 aralığında olmalıdır." loading="lazy"><figcaption>NodePort Service: nodePort 30008 node'da, port 3200 Service'in ClusterIP'sinde, targetPort 3000 pod'da açıktır. nodePort değeri 30000-32767 aralığında olmalıdır.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 3:32:30</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: ms-service-nodeport
+spec:
+  type: NodePort
+  selector:
+    app: microservice-one
+  ports:
+  - protocol: TCP
+    port: 3200          # Service (ClusterIP) portu
+    targetPort: 3000    # pod portu
+    nodePort: 30008     # her node'da açılan port: 30000-32767
+</code></pre>
+<ul>
+<li><code>nodePort</code> değeri <strong>30000-32767</strong> aralığında olmalıdır; dışındaki değerler kabul edilmez. Belirtmezseniz otomatik atanır. NodePort'lar bu yüzden çok tanınabilirdir.</li>
+<li>NodePort Service oluşturduğunuzda, yönlendireceği bir <strong>ClusterIP Service otomatik oluşturulur</strong>; <code>kubectl get svc</code> NodePort'un cluster IP'sini ve açık portlarını gösterir (<code>3200:30008/TCP</code>).</li>
+<li>Service <strong>tüm worker node'lara yayılır</strong>: pod hangi node'da olursa olsun, istek herhangi bir node'a gelebilir.</li>
+</ul>
+<figure><img src="../assets/frames/v3-nodeport.jpg" alt="NodePort: istemci herhangi bir node'un IP'sine ve nodePort 31234'e gider; o node'daki kube-proxy round robin ile pod'lardan birini seçer, pod başka bir node'da olabilir." loading="lazy"><figcaption>NodePort: istemci herhangi bir node'un IP'sine ve nodePort 31234'e gider; o node'daki kube-proxy round robin ile pod'lardan birini seçer, pod başka bir node'da olabilir.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 2:43:30</span></figcaption></figure>
+<p><code>curl 192.168.0.12:31234</code> ile node-3'e istek gönderdiğinizi düşünün. kube-proxy "zombie'ye erişmeye çalışıyorsun" der ve round robin ile pod seçer; seçilen <code>10.1.3.2</code> ise isteği node-3'e gönderdiğiniz hâlde node-2'deki bir pod'a ulaşırsınız. Bu tamamen normaldir: 50 node'luk bir cluster'da tek bir pod olsaydı doğru node'u tahmin etme şansınız 1/50 olurdu.</p>
+<p><strong>Demo:</strong></p>
+<pre><code class="language-bash">kubectl port-forward pod/nginx-configured 2224:80 &amp;   # önce port-forward ile (kubectl erişimi gerekir)
+curl localhost:2224/static/nginx.txt                  # &quot;You done did a networking&quot;
+
+kubectl expose pod nginx-configured --type=NodePort --port=80   # varsayılan ClusterIP olurdu
+kubectl describe svc nginx-configured     # Type: NodePort, NodePort: 30337 (otomatik atandı)
+kubectl get nodes -o wide                 # node IP'leri
+curl 10.14.24.245:30337/static/nginx.txt  # 1. node — kubectl yok, özel izin yok!
+curl &lt;2.-node-IP&gt;:30337/static/nginx.txt  # 2. node — yine çalışır: kube-proxy her yerde
+</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">NodePort production için uygun değildir</p>
+<p>NodePort ile her worker node'da dış istemcilerin doğrudan konuşabileceği portlar açarsınız; istemciler worker node'lara doğrudan erişir. Tüm Service'ler NodePort olsaydı node'larda bir sürü açık port olurdu: <strong>ne verimli ne güvenli</strong>. NodePort'u bir Service'i hızlıca test etmek için kullanın. (CKA/CKAD sınavında NodePort sorusu çıkması neredeyse garantidir.)</p>
+</div>
+<h3 id="loadbalancer">LoadBalancer<a class="headerlink" href="#loadbalancer" title="Permanent link">#</a></h3>
+<p><code>type: LoadBalancer</code> ile Service, <strong>bulut sağlayıcısının yerel (native) load balancer</strong>'ı üzerinden dışarıdan erişilebilir hâle gelir. Google Cloud, AWS, Azure, Linode, OpenStack… hepsi bunu sunar.</p>
+<figure><img src="../assets/frames/v3-loadbalancer.jpg" alt="LoadBalancer: istemci node'lara değil, cluster dışındaki load balancer'ın (203.0.113.42) dış IP'sine gider; LB de node port'ları kullanarak seçtiği pod'a yönlendirir." loading="lazy"><figcaption>LoadBalancer: istemci node'lara değil, cluster dışındaki load balancer'ın (203.0.113.42) dış IP'sine gider; LB de node port'ları kullanarak seçtiği pod'a yönlendirir.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 2:44:30</span></figcaption></figure>
+<ul>
+<li>LoadBalancer Service oluşturduğunuzda Kubernetes <strong>NodePort ve ClusterIP Service'lerini otomatik oluşturur</strong>; bulut platformunun harici load balancer'ı trafiği bunlara yönlendirir.</li>
+<li><code>nodePort</code> worker node'da açılır ama <strong>dışarıdan doğrudan erişilemez</strong>; yalnızca load balancer üzerinden erişilir. Giriş noktası önce load balancer olur, o da trafiği worker node'daki node port'a ve dahili cluster IP'ye yönlendirir.</li>
+<li>Load balancer, kube-proxy'nin round robin'inden ("gerçek load balancing değil") farklı olarak hangi pod'un seçileceğine <strong>bilinçli bir karar</strong> verebilir.</li>
+<li><strong>Kubernetes load balancer ile gelmez.</strong> Sağladığınız bir LB ile çalışmaya hazırdır ama bunu sizin sağlamanız gerekir: cluster dışında, dışa dönük IP'si olan bir makine. Bulutta sağlayıcı sizin için bir LB oluşturur (ve <strong>her LB için ücret alır</strong>).</li>
+</ul>
+<figure><img src="../assets/frames/v2-loadbalancer-service.jpg" alt="Web uygulamasının Service'i LoadBalancer olarak değiştirildi: bulut sağlayıcısı 203.0.113.10 dış IP'li bir load balancer kurar ve meslektaşın tarayıcısı Team directory'yi açar. mongodb ClusterIP olarak içeride kalır." loading="lazy"><figcaption>Web uygulamasının Service'i LoadBalancer olarak değiştirildi: bulut sağlayıcısı 203.0.113.10 dış IP'li bir load balancer kurar ve meslektaşın tarayıcısı Team directory'yi açar. mongodb ClusterIP olarak içeride kalır.<span class="figsrc">Kaynak: Video 2 — Anton Putra, “Kubernetes Explained for Beginners”, 13:35</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: webapp
+spec:
+  type: LoadBalancer
+  selector:
+    app: webapp
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+</code></pre>
+<pre><code class="language-bash">kubectl get svc webapp
+# NAME     TYPE           CLUSTER-IP     EXTERNAL-IP    PORT(S)
+# webapp   LoadBalancer   10.99.216.68   203.0.113.10   80:31512/TCP
+</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Minikube'da EXTERNAL-IP <pending></p>
+<p>Minikube gibi bir load balancer sağlayıcısı olmayan yerel cluster'larda <code>EXTERNAL-IP</code> sütunu sonsuza kadar <code>&lt;pending&gt;</code> kalır. Erişim için <code>minikube service &lt;service-adı&gt;</code> komutunu kullanın; minikube Service'e bir URL atayıp tarayıcıda açar (<a href="18-uygulamali-proje.html">Bölüm 18</a>).</p>
+</div>
+<h3 id="hangi-tur-ne-zaman">Hangi tür ne zaman?<a class="headerlink" href="#hangi-tur-ne-zaman" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Erişim</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ClusterIP</strong></td>
+<td>Yalnızca cluster içi</td>
+<td>Veritabanları, dahili servisler, Ingress arkasındaki uygulamalar</td>
+</tr>
+<tr>
+<td><strong>Headless</strong> (<code>clusterIP: None</code>)</td>
+<td>DNS ile doğrudan pod IP'leri</td>
+<td>StatefulSet'ler, pod'ların birbirleriyle doğrudan konuşması</td>
+</tr>
+<tr>
+<td><strong>NodePort</strong></td>
+<td><code>&lt;node-IP&gt;:30000-32767</code></td>
+<td>Hızlı test, sınav; production için değil</td>
+</tr>
+<tr>
+<td><strong>LoadBalancer</strong></td>
+<td>Bulut LB'nin dış IP'si</td>
+<td>Dışarı açılan uygulamalar (her LB ücretlidir)</td>
+</tr>
+</tbody>
+</table>
+<p>Gerçek bir kurulumda dış bağlantı için NodePort kullanmazsınız. Tarayıcıdan erişilen bir uygulama için ya <strong>Ingress</strong> yapılandırırsınız (Ingress'in yönlendirdiği dahili ClusterIP Service'lerle) ya da bulut platformunun yerel load balancer'ını kullanırsınız. Sıradaki bölümün konusu: <strong>Ingress</strong>.</p><nav class="pager"><a class="prev" href="13-statefulset.html"><small>← Önceki bölüm</small>StatefulSet</a><a class="next" href="15-ingress.html"><small>Sonraki bölüm →</small>Ingress</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

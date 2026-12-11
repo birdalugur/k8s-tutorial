@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume ve Kalıcı Depolama — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 12</span><h1 id="volume-ve-kalici-depolama">Volume ve Kalıcı Depolama<a class="headerlink" href="#volume-ve-kalici-depolama" title="Permanent link">#</a></h1>
+<p>"Verimize ne olur?" sorusunun cevabı bu bölümde. Bir MySQL veya MongoDB pod'u düşünün: veri eklenir, güncellenir, belki yeni bir veritabanı ve kullanıcı oluşturulur. Ama <strong>varsayılan olarak pod yeniden başladığında bütün bu değişiklikler kaybolur</strong>; çünkü Kubernetes kutudan çıktığı gibi veri kalıcılığı sağlamaz. Bunu, veri saklaması gereken her uygulama için <strong>açıkça yapılandırmanız</strong> gerekir.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a></li><li><a href="#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a></li><li><a href="#volume-kavrami">Volume kavramı</a></li><li><a href="#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a></li><li><a href="#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a></li><li><a href="#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a></li><li><a href="#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></li></ul></div>
+
+<h2 id="container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?<a class="headerlink" href="#container-dosya-sistemi-neden-yetmez" title="Permanent link">#</a></h2>
+<p>MongoDB verisini tek bir klasörde, <code>/data/db</code> içinde dosyalar olarak saklar. Varsayılan olarak bu klasör container'ın <strong>kendi dosyalarında</strong> yaşar ve bu dosyalar container ile birlikte yok olur. Yerine gelen container image'dan sıfırdan başlar: boş bir veritabanı. Ayrıca container'lar küçük olmalıdır; gigabaytlarca veriyi container içine koymayız. Veri <strong>container'ın dışında</strong> yaşamalıdır.</p>
+<h2 id="kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri<a class="headerlink" href="#kalici-depolamanin-gereksinimleri" title="Permanent link">#</a></h2>
+<p>Veritabanı depolamasının güvenilir olması için üç gereksinim vardır:</p>
+<ol>
+<li><strong>Pod yaşam döngüsünden bağımsız olmalı</strong>: pod ölüp yenisi oluşturulduğunda depolama hâlâ orada olmalı ki yeni pod öncekinin kaldığı yerden devam edebilsin.</li>
+<li><strong>Tüm node'larda erişilebilir olmalı</strong>: yeni pod'un hangi node'da başlayacağını bilemezsiniz; güncel veri her node'dan erişilebilir olmalı.</li>
+<li><strong>Cluster çökmesinden bile sağ çıkmalı</strong>: yüksek erişilebilir (highly available) olmalı.</li>
+</ol>
+<p>Veritabanı dışında bir kullanım da vardır: uygulamanızın önceden yapılandırılmış bir <strong>dizine</strong> dosya yazıp okuması (oturum dosyaları, yapılandırma dosyaları vb.).</p>
+<h2 id="volume-kavrami">Volume kavramı<a class="headerlink" href="#volume-kavrami" title="Permanent link">#</a></h2>
+<p>Özünde bir <strong>volume</strong>, içinde belki veri bulunan ve bir pod'daki container'ların erişebildiği <strong>bir dizindir</strong>. O dizinin nasıl kullanılabilir hâle geldiği, hangi depolama ortamının onu desteklediği ve içeriği, kullandığınız <strong>volume türüne</strong> bağlıdır.</p>
+<ul>
+<li>Pod, <code>spec.volumes</code> altında hangi volume'leri sağlayacağını belirtir (<strong>pod seviyesi</strong>).</li>
+<li>Container, <code>volumeMounts</code> altında o depolamayı container içindeki hangi yola (<code>mountPath</code>) bağlayacağını belirtir (<strong>container seviyesi</strong>). Uygulama bu yoldan depolamaya erişir.</li>
+<li>Pod'da birden çok container varsa volume'ü hangilerine bağlayacağınıza karar verirsiniz.</li>
+</ul>
+<p>Volume, fiziksel bir sabit diskteki depolamayı pod'unuza bağlar. Bu depolama <strong>yerel</strong> (pod'un çalıştığı aynı node'da) veya <strong>uzak</strong> (cluster'ın dışında: bulut depolama ya da cluster'ın parçası olmayan kendi on-premise depolamanız) olabilir.</p>
+<div class="admonition danger">
+<p class="admonition-title">Kubernetes verinizi yönetmez</p>
+<p>Depolamayı, Kubernetes cluster'ına takılmış <strong>harici bir sabit disk</strong> gibi düşünün. Kubernetes cluster'ı veri kalıcılığını açıkça <strong>yönetmez</strong>: verinin <strong>yedeklenmesi</strong>, replike edilmesi, doğru donanımda tutulması, bozulmaması sizin (kullanıcı veya yönetici olarak) sorumluluğunuzdadır. PVC ve volume'ler <strong>yedek değildir</strong>: o depolama kaybolursa veri de onunla gider.</p>
+</div>
+<h2 id="uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass<a class="headerlink" href="#uc-bilesen-pv-pvc-ve-storageclass" title="Permanent link">#</a></h2>
+<figure><img src="../assets/diagrams/depolama-katmanlari.svg" alt="Depolama katmanları: container mountPath → pod volume → PVC → PV → StorageClass / fiziksel depolama" loading="lazy"><figcaption>Depolama katmanları: container mountPath → pod volume → PVC → PV → StorageClass / fiziksel depolama<span class="figsrc">Özel diyagram</span></figcaption></figure>
+<h3 id="persistentvolume-pv">PersistentVolume (PV)<a class="headerlink" href="#persistentvolume-pv" title="Permanent link">#</a></h3>
+<p><strong>PersistentVolume</strong>, RAM veya CPU gibi veri saklamak için kullanılan bir <strong>cluster kaynağıdır</strong>: gerçek depolamanın kendisini temsil eder. Diğer bileşenler gibi YAML ile oluşturulur; <code>spec</code>'te ne kadar depolama oluşturulacağı gibi parametreler tanımlanır.</p>
+<p>PV yalnızca <strong>soyut bir bileşendir</strong>; depolamayı gerçek fiziksel bir kaynaktan almalıdır: cluster node'larındaki yerel disk, cluster dışındaki NFS sunucuları, AWS block storage veya Google Cloud gibi bulut depolama… Bu <strong>depolama backend'ini</strong> kim yapılandırır, cluster'a kim sunar? İşin zor kısmı burası: Kubernetes gerçek depolamanızla <strong>ilgilenmez</strong>. Size PV bileşenini, yönetmeniz gereken gerçek depolamaya bir <strong>arayüz</strong> olarak verir. Depolamayı cluster'a takılan <strong>harici bir eklenti</strong> gibi düşünün: bir uygulama yerel diski, diğeri NFS'i, bir başkası bulutu kullanabilir; bir uygulama birden fazlasını aynı anda kullanabilir.</p>
+<pre><code class="language-yaml"># NFS backend'li PV
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-name
+spec:
+  capacity:
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Recycle
+  storageClassName: slow
+  mountOptions:
+    - hard
+    - nfsvers=4.0
+  nfs:                       # depolama backend'i ve parametreleri
+    path: /dir/path/on/nfs/server
+    server: nfs-server-ip-address
+</code></pre>
+<pre><code class="language-yaml"># Yerel (local) PV: node'un kendisinde; ek olarak nodeAffinity içerir
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: example-pv
+spec:
+  capacity:
+    storage: 100Gi
+  volumeMode: Filesystem
+  accessModes:
+  - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Delete
+  storageClassName: local-storage
+  local:
+    path: /mnt/disks/ssd1
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - example-node
+</code></pre>
+<p>Depolama türüne göre <code>spec</code>'teki bazı alanlar farklıdır (Google Cloud için <code>gcePersistentDisk</code> vb.). Hepsini ezberlemeniz gerekmez; resmî dokümantasyonda Kubernetes'in desteklediği <strong>25'ten fazla</strong> depolama backend'inin tam listesi vardır.</p>
+<div class="admonition note">
+<p class="admonition-title">PV'ler namespace'e ait değildir</p>
+<p>Pod'lar ve Service'lerin aksine <strong>PersistentVolume'ler hiçbir namespace'te değildir</strong>; tüm cluster'a, tüm namespace'lere açıktır.</p>
+</div>
+<h4 id="yerel-ve-uzak-volume-turleri">Yerel ve uzak volume türleri<a class="headerlink" href="#yerel-ve-uzak-volume-turleri" title="Permanent link">#</a></h4>
+<p>Her iki kategorinin de kendi kullanım senaryosu vardır. Ancak <strong>yerel volume'ler</strong>, veritabanı kalıcılığının başta saydığımız 2. ve 3. gereksinimlerini ihlal eder: belirli bir node'a bağlıdırlar ve cluster çökmesinden sağ çıkmazlar. Bu yüzden <strong>veritabanı kalıcılığı için neredeyse her zaman uzak depolama</strong> kullanmalısınız.</p>
+<h3 id="kim-ne-zaman-admin-ve-kullanici-rolleri">Kim, ne zaman? Admin ve kullanıcı rolleri<a class="headerlink" href="#kim-ne-zaman-admin-ve-kullanici-rolleri" title="Permanent link">#</a></h3>
+<p>PV'ler CPU/RAM gibi kaynaklardır; onları kullanan pod oluşturulduğunda <strong>cluster'da zaten hazır olmalıdırlar</strong>. Kubernetes'te iki ana rol vardır:</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Kim?</th>
+<th>Depolamadaki görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kubernetes administrator</strong></td>
+<td>Sistem yöneticileri, DevOps mühendisleri</td>
+<td>Cluster'ı kurar, bakımını yapar, yeterli kaynak olduğundan emin olur. Gerçek depolamayı (NFS sunucusu, bulut depolama) hazırlar ve geliştirici ekibin ihtiyaçlarına göre bu backend'lerden <strong>PV</strong> bileşenlerini oluşturur.</td>
+</tr>
+<tr>
+<td><strong>Kubernetes user</strong></td>
+<td>Uygulamayı geliştiren ve doğrudan ya da CI pipeline'ı ile dağıtan geliştirici/DevOps ekipleri</td>
+<td>Uygulamanın YAML'ında o PV'leri kullanmak için depolamayı <strong>talep eder (claim)</strong>: <strong>PVC</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="persistentvolumeclaim-pvc">PersistentVolumeClaim (PVC)<a class="headerlink" href="#persistentvolumeclaim-pvc" title="Permanent link">#</a></h3>
+<p><strong>PersistentVolumeClaim</strong>, depolama için bir <strong>taleptir</strong>: belirli bir boyut/kapasite ve erişim türü (salt okunur mu, okuma-yazma mı) gibi özellikler ister. Bu talebi karşılayan PV uygulama için kullanılır ve claim'e <strong>bağlanır (bound)</strong>. Claim uygulamanın neye ihtiyaç duyduğunu söyler; her cluster bunu nasıl sağlayacağına kendisi karar verir.</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi     # bir gibibyte: bir milyar bayttan biraz fazla
+</code></pre>
+<p>Ardından claim'i pod yapılandırmasında kullanırsınız:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+  - name: myfrontend
+    image: nginx
+    volumeMounts:
+    - mountPath: &quot;/var/www/html&quot;
+      name: mypd
+  volumes:
+  - name: mypd
+    persistentVolumeClaim:
+      claimName: mongo-data
+</code></pre>
+<p>Soyutlama seviyeleri adım adım:</p>
+<ol>
+<li>Pod, depolamaya <strong>claim'i bir volume olarak</strong> kullanarak erişir.</li>
+<li>Claim, cluster'da kendisini karşılayan bir <strong>PV</strong> arar.</li>
+<li>PV, depolamayı oluşturduğu <strong>gerçek depolama backend'ine</strong> sahiptir.</li>
+<li>Volume pod'a, sonra pod içindeki container'a (bir veya daha fazlasına) bağlanır. Pod ölüp yenisi geldiğinde yeni pod aynı depolamaya erişir ve önceki container'ların yaptığı tüm değişiklikleri görür.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Namespace kuralı</p>
+<p><strong>Claim'ler, onları kullanan pod ile aynı namespace'te olmalıdır</strong>; PV'ler ise namespace'e ait değildir.</p>
+</div>
+<p>Alta3'ün benzetmesi: <strong>PVC anahtardır, PV dolaptır (locker).</strong> İkisi birbirine bağlıdır ve tek eşli bir ilişkidir: <strong>bir PVC bir PV'ye bağlanır</strong>; birden çok PVC aynı PV'ye bağlanmaz. Ama aynı PVC birden çok pod/container'a bağlanabilir: örneğin aynı Deployment'ın özdeş pod'ları aynı depolamaya erişebilir (erişim modunun izin verdiği ölçüde).</p>
+<figure><img src="../assets/frames/v2-pvc-pv-mount.jpg" alt="MongoDB pod'unun şablonu bir disk adı vermez; mongo-data adlı PVC'yi adlandırır. Cluster bu claim'i bir PV ile karşılar ve volume /data/db'ye bağlanır." loading="lazy"><figcaption>MongoDB pod'unun şablonu bir disk adı vermez; mongo-data adlı PVC'yi adlandırır. Cluster bu claim'i bir PV ile karşılar ve volume /data/db'ye bağlanır.<span class="figsrc">Kaynak: Video 2 — Anton Putra, “Kubernetes Explained for Beginners”, 11:35</span></figcaption></figure>
+<p>Küçük bir yerel cluster'da PV, node üzerinde <strong>otomatik oluşturulan bir klasör</strong> olabilir; bir bulutta genellikle sağlayıcının disklerinden biridir. <strong>Claim ve volume'ü herhangi bir pod'dan bağımsız olarak var olur</strong>: MongoDB pod'u değiştirildiğinde ikisi de (içindeki kayıtla birlikte) kalır.</p>
+<h4 id="neden-bu-kadar-soyutlama">Neden bu kadar soyutlama?<a class="headerlink" href="#neden-bu-kadar-soyutlama" title="Permanent link">#</a></h4>
+<p>"Admin PV oluşturuyor, kullanıcı claim yapıyor, claim pod'da kullanılıyor… Hepsini tek bir bileşende yapılandıramaz mıyım?" Bu ayrımın faydası şudur: uygulamasını dağıtmak isteyen bir geliştirici olarak <strong>gerçek depolamanın nerede olduğu umurunuzda değildir</strong>. Verinin GlusterFS'te mi, AWS EBS'te mi, yerel diskte mi yaşadığı fark etmez; güvenle saklandığı sürece. "Elasticsearch için 50 GB, uygulamam için 10 GB istiyorum" dersiniz, o kadar. Depolamayı kurmakla uğraşmak istemezsiniz; PVC ile talep eder, cluster'da kaynakların zaten olduğunu varsayarsınız.</p>
+<h4 id="erisim-modlari">Erişim modları<a class="headerlink" href="#erisim-modlari" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ReadWriteOnce</code> (RWO)</td>
+<td>Volume aynı anda <strong>tek bir node</strong> tarafından okuma-yazma olarak bağlanabilir. Bu tür basit depolamalar için en yaygın mod.</td>
+</tr>
+<tr>
+<td><code>ReadOnlyMany</code> (ROX)</td>
+<td>Birçok node tarafından salt okunur bağlanabilir.</td>
+</tr>
+<tr>
+<td><code>ReadWriteMany</code> (RWX)</td>
+<td>Birçok node tarafından okuma-yazma bağlanabilir (NFS gibi backend'ler).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="storageclass">StorageClass<a class="headerlink" href="#storageclass" title="Permanent link">#</a></h3>
+<p>Yüzlerce uygulamanın olduğu, her gün bir şeylerin dağıtıldığı bir cluster düşünün. Geliştiriciler, dağıtmadan önce adminlerden PV istemek zorunda kalır; adminler de bulut veya depolama sağlayıcısından elle depolama talep edip yüzlerce PV'yi elle oluşturur. Bu sıkıcı, zaman alıcı ve çabucak dağınık hâle gelir.</p>
+<p>Bu süreci verimli kılan üçüncü bileşen <strong>StorageClass</strong>'tır: bir PVC talep ettiğinde <strong>PV'leri dinamik olarak oluşturur (provision eder)</strong>. Kubernetes depolamaya karşı <strong>agnostiktir</strong> ("team AWS, team Azure, ne isterseniz"): ona neye ihtiyaç duyduğunu StorageClass ile <strong>öğretirsiniz</strong>; StorageClass bir kez cluster'ın "DNA'sına" girdikten sonra pod'larınız için depolama parçaları ayırabilirsiniz.</p>
+<pre><code class="language-yaml">apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: storage-class-name
+provisioner: kubernetes.io/aws-ebs    # hangi provisioner kullanılacak
+parameters:                           # istenen depolamanın özellikleri
+  type: io1
+  iopsPerGB: &quot;10&quot;
+  fsType: ext4
+</code></pre>
+<ul>
+<li><strong><code>provisioner</code></strong> en önemli alandır: Kubernetes'e belirli bir depolama platformu veya bulut sağlayıcısı için hangi provisioner'ı kullanacağını söyler. <code>kubernetes.io/</code> önekli olanlar <strong>dahili</strong> provisioner'lardır; diğer depolama türleri için <strong>harici</strong> provisioner'ları bulup kullanmanız gerekir.</li>
+<li><strong><code>parameters</code></strong>: disk türü gibi depolama özellikleri.</li>
+</ul>
+<p>PVC'de <code>storageClassName</code> alanıyla hangi StorageClass'ın kullanılacağı belirtilir:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mypvc
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: storage-class-name
+</code></pre>
+<p>Akış: Pod, PVC üzerinden depolama talep eder → PVC bunu StorageClass'tan ister → StorageClass, provisioner'ı kullanarak gerçek backend'den talebi karşılayan bir <strong>PV oluşturur</strong>.</p>
+<figure><img src="../assets/frames/v3-storage-akisi.jpg" alt="Alta3'ün anlatımı: StorageClass cluster'a AWS/Azure depolamasını nasıl oluşturacağını öğretir; PV depolamadan ayrılmış 3 GB'lık bir parçayı, PVC (anahtar) bu parçaya erişimi temsil eder ve pod'a volume olarak bağlanır." loading="lazy"><figcaption>Alta3'ün anlatımı: StorageClass cluster'a AWS/Azure depolamasını nasıl oluşturacağını öğretir; PV depolamadan ayrılmış 3 GB'lık bir parçayı, PVC (anahtar) bu parçaya erişimi temsil eder ve pod'a volume olarak bağlanır.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 2:00:30</span></figcaption></figure>
+<p>Zinciri sondan başa okuyalım: <strong>mount path</strong> volume'e bağlı → <strong>volume</strong> PVC'yi temsil eder → <strong>PVC</strong> PV'ye bağlı → <strong>PV</strong> depolama alanından ayrılmış soyut bir parçadır → depolama alanını Kubernetes <strong>StorageClass</strong> sayesinde tanır. Hangi tür depolamayı kullanırsanız kullanın, her şey bu üçlüye iner: <strong>StorageClass, PersistentVolume, PersistentVolumeClaim</strong>.</p>
+<h2 id="ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret<a class="headerlink" href="#ozel-volume-turleri-configmap-ve-secret" title="Permanent link">#</a></h2>
+<p>Ayrıca anılması gereken iki volume türü vardır: <strong>ConfigMap</strong> ve <strong>Secret</strong>. İkisi de yerel volume'lerdir ama diğerlerinin aksine PV ve PVC ile oluşturulmaz; Kubernetes tarafından yönetilen <strong>kendi bileşenleridir</strong>. Prometheus pod'unuz veya Mosquitto gibi bir mesaj aracısı için bir yapılandırma dosyasına ya da uygulamanıza bağlanacak bir sertifika dosyasına ihtiyacınız olduğunda, ConfigMap veya Secret oluşturup pod'unuza ve container'ınıza PVC ile aynı şekilde bağlarsınız (<a href="11-configmap-secret.html">Bölüm 11</a>).</p>
+<h2 id="bir-podda-birden-cok-volume">Bir pod'da birden çok volume<a class="headerlink" href="#bir-podda-birden-cok-volume" title="Permanent link">#</a></h2>
+<p>Bir pod aynı anda <strong>farklı türlerde birden çok volume</strong> kullanabilir. Bir Elasticsearch pod'u düşünün: ConfigMap ile bağlanan bir yapılandırma dosyasına, Secret ile bağlanan bir istemci sertifikasına ve AWS Elastic Block Storage destekli bir veritabanı depolamasına ihtiyaç duyuyor:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Pod
+metadata:
+  name: elastic
+spec:
+  containers:
+  - name: elastic
+    image: elastic:latest
+    volumeMounts:
+    - name: es-persistent-storage
+      mountPath: /var/lib/data
+    - name: es-secret-dir
+      mountPath: /var/lib/secret
+    - name: es-config-dir
+      mountPath: /var/lib/config
+  volumes:
+  - name: es-persistent-storage
+    persistentVolumeClaim:
+      claimName: es-pv-claim
+  - name: es-secret-dir
+    secret:
+      secretName: es-secret
+  - name: es-config-dir
+    configMap:
+      name: es-config-map
+</code></pre>
+<h2 id="uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak<a class="headerlink" href="#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak" title="Permanent link">#</a></h2>
+<p>Hiçbir bulut sağlayıcıyı kayırmamak için çok sade ama tamamen temel bir demo: <strong>manual</strong> StorageClass ile bir node seçip onun diskinden bir parçayı PV olarak kullanacağız; PVC ile bağlayıp pod'a mount edeceğiz ve pod'u <strong>bilerek node1'e</strong> yerleştireceğiz. Pod'un <code>/data</code>'ya yazdığı dosyanın fiziksel olarak node1'de olduğunu göreceğiz.</p>
+<p>Üç manifest aynı dosyada (<code>---</code> ile ayrılmış):</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nginx-pv
+spec:
+  storageClassName: manual   # önceden var olmalı; çoğu StorageClass manifesti satıcıdan bulunur
+  capacity:
+    storage: 2Gi             # PV'nin boyutu
+  accessModes:
+    - ReadWriteOnce          # aynı anda tek node okuma-yazma bağlayabilir
+  hostPath:
+    path: /mnt/data          # node üzerinde depolamanın alınacağı dizin
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nginx-pvc
+spec:
+  storageClassName: manual   # PV ile eşleşmesi için yeterli: aynı StorageClass
+  accessModes:
+    - ReadWriteOnce          # aynı erişim modu
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pv-pod
+spec:
+  volumes:
+  - name: nginx-pv-storage          # (1) PVC'yi pod'a volume olarak ekle
+    persistentVolumeClaim:
+      claimName: nginx-pvc
+  containers:
+  - name: nginx
+    image: nginx
+    volumeMounts:
+    - name: nginx-pv-storage        # (2) volume'ü container'a bağla
+      mountPath: /data
+  nodeSelector:                     # spec altında, &quot;containers&quot; ile aynı hizada!
+    kubernetes.io/hostname: node1   # pod'u node1'e zorla
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Pod'u belirli bir node'a zorlamak</p>
+<p><code>nodeSelector</code>, pod'ları belirli node'lara yerleştirmenin birkaç yolundan biridir. Gerçekten gerekmedikçe kullanmayın; normalde bu kararı scheduler'a bırakırsınız. Girintisi <code>spec</code> altında, <code>containers</code> ile aynı hizada olmalıdır.</p>
+</div>
+<pre><code class="language-bash">kubectl apply -f storage-demo.yaml
+kubectl get pv,pvc
+# NAME        CAPACITY  ACCESS MODES  STATUS  CLAIM               STORAGECLASS
+# nginx-pv    2Gi       RWO           Bound   default/nginx-pvc   manual
+# NAME        STATUS  VOLUME    CAPACITY  ACCESS MODES  STORAGECLASS
+# nginx-pvc   Bound   nginx-pv  2Gi       RWO           manual
+</code></pre>
+<p>PVC ve PV birbirine <strong>Bound</strong> oldu. İlginç bir ayrıntı: claim 1 Gi istemişti ama kapasitesi <strong>2 Gi</strong> görünüyor. Çünkü PV 2 Gi idi ve birebir bağlandığı için fazladan alan boşa harcanmaz; claim otomatik olarak PV'nin boyutunu alır.</p>
+<pre><code class="language-bash">kubectl exec -it nginx-pv-pod -- sh -c 'echo &quot;Help! I am trapped in a file&quot; &gt; /data/proof.txt'
+kubectl delete pod nginx-pv-pod       # pod'u öldür
+kubectl apply -f storage-demo.yaml    # yeniden oluştur
+kubectl exec -it nginx-pv-pod -- cat /data/proof.txt    # dosya hâlâ orada!
+ssh node1 'cat /mnt/data/proof.txt'   # ve fiziksel olarak node1'in hostPath dizininde
+</code></pre>
+<p><code>/data</code> dizininin var olması volume mount'un çalıştığını gösterir. Pod silinip yeniden oluşturulduktan sonra <code>proof.txt</code> hâlâ oradadır ve node1'e SSH yaptığınızda PV'nin <code>hostPath</code>'inde aynı dosyayı bulursunuz: veri, container dışında bir yerde kalıcıdır. Çok ilkel bir depolama biçimi olsa da hangi depolamayı kullanırsanız kullanın mantık aynıdır.</p><nav class="pager"><a class="prev" href="11-configmap-secret.html"><small>← Önceki bölüm</small>ConfigMap ve Secret</a><a class="next" href="13-statefulset.html"><small>Sonraki bölüm →</small>StatefulSet</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Deployment, ReplicaSet, Pod ve Container hiyerarşisi">
+<title>Deployment, ReplicaSet, Pod ve Container hiyerarşisi</title>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="sgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker><marker id="st" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker></defs>
+<rect x="0" y="0" width="1100" height="560" rx="16" fill="#ffffff"/>
+<text x="550.0" y="38" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" font-weight="700" text-anchor="middle">Deployment → ReplicaSet → Pod → Container</text>
+<text x="550.0" y="62" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" font-weight="normal" text-anchor="middle">Her katman bir alttakini yönetir; siz yalnızca en üsttekiyle konuşursunuz</text>
+<rect x="30" y="85" width="640" height="445" rx="14" fill="#f7faff" stroke="#326ce5" stroke-width="1.5" opacity="1"/>
+<text x="44" y="105" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#326ce5" font-weight="700" text-anchor="start">Deployment: web (replicas: 3, strategy: RollingUpdate)</text>
+<rect x="55" y="125" width="590" height="385" rx="14" fill="#fbf7fd" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="69" y="145" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6a1b9a" font-weight="700" text-anchor="start">ReplicaSet: web-7d9f8c6b5 (pod-template-hash)</text>
+<rect x="80" y="165" width="170" height="320" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="165" y="192" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">Pod</text>
+<text x="165" y="212" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">web-7d9f8c6b5-x2k9p</text>
+<text x="165" y="232" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#ef6c00" font-weight="600" text-anchor="middle">label: app=web</text>
+<rect x="95" y="250" width="140" height="100" rx="8" fill="#fff" stroke="#ef6c00" stroke-width="1.2" opacity="1"/>
+<text x="165" y="280" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">container</text>
+<text x="165" y="300" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">nginx:1.25</text>
+<text x="165" y="320" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">port 80</text>
+<text x="165" y="380" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">IP 10.244.0.7</text>
+<text x="165" y="405" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle" font-style="italic">geçici (ephemeral)</text>
+<rect x="268" y="165" width="170" height="320" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="353" y="192" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">Pod</text>
+<text x="353" y="212" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">web-7d9f8c6b5-m4q7z</text>
+<text x="353" y="232" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#ef6c00" font-weight="600" text-anchor="middle">label: app=web</text>
+<rect x="283" y="250" width="140" height="100" rx="8" fill="#fff" stroke="#ef6c00" stroke-width="1.2" opacity="1"/>
+<text x="353" y="280" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">container</text>
+<text x="353" y="300" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">nginx:1.25</text>
+<text x="353" y="320" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">port 80</text>
+<text x="353" y="380" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">IP 10.244.1.7</text>
+<text x="353" y="405" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle" font-style="italic">geçici (ephemeral)</text>
+<rect x="456" y="165" width="170" height="320" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="541" y="192" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">Pod</text>
+<text x="541" y="212" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">web-7d9f8c6b5-t8r1c</text>
+<text x="541" y="232" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#ef6c00" font-weight="600" text-anchor="middle">label: app=web</text>
+<rect x="471" y="250" width="140" height="100" rx="8" fill="#fff" stroke="#ef6c00" stroke-width="1.2" opacity="1"/>
+<text x="541" y="280" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">container</text>
+<text x="541" y="300" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">nginx:1.25</text>
+<text x="541" y="320" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">port 80</text>
+<text x="541" y="380" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">IP 10.244.2.7</text>
+<text x="541" y="405" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle" font-style="italic">geçici (ephemeral)</text>
+<rect x="700" y="85" width="370" height="445" rx="14" fill="#f5fdfe" stroke="#00838f" stroke-width="1.5" opacity="1"/>
+<text x="714" y="105" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#00838f" font-weight="700" text-anchor="start">Rolling update (image: 1.25 → 1.26)</text>
+<rect x="725" y="125" width="150" height="70" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="800.0" y="156.65" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">RS v1 (eski)</text>
+<text x="800.0" y="175.15" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">replicas 3 → 2 → … → 0</text>
+<rect x="895" y="125" width="150" height="70" rx="10" fill="#e0f7fa" stroke="#00838f" stroke-width="1.5" opacity="1"/>
+<text x="970.0" y="156.65" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" font-weight="600" text-anchor="middle">RS v2 (yeni)</text>
+<text x="970.0" y="175.15" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" font-weight="normal" text-anchor="middle">replicas 0 → 1 → … → 3</text>
+<circle cx="745" cy="225" r="14" fill="#00838f"/>
+<text x="745" y="230" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="772" y="230" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">Yeni RS bir pod oluşturur</text>
+<circle cx="745" cy="271" r="14" fill="#00838f"/>
+<text x="745" y="276" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="772" y="276" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">Yeni pod Ready olunca</text>
+<circle cx="745" cy="317" r="14" fill="#00838f"/>
+<text x="745" y="322" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="772" y="322" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">eski RS bir pod siler</text>
+<circle cx="745" cy="363" r="14" fill="#00838f"/>
+<text x="745" y="368" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="772" y="368" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">Tekrar… kesintisiz güncelleme</text>
+<circle cx="745" cy="409" r="14" fill="#00838f"/>
+<text x="745" y="414" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="772" y="414" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">Eski RS 0 replika ile saklanır</text>
+<circle cx="745" cy="455" r="14" fill="#00838f"/>
+<text x="745" y="460" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">↩</text>
+<text x="772" y="460" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" font-weight="normal" text-anchor="start">rollout undo → eski RS büyür</text>
+<text x="885" y="515" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#c62828" font-weight="600" text-anchor="middle">Recreate: önce hepsi silinir, sonra yeniler (kesinti)</text>
+</svg>

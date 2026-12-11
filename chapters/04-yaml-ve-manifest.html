@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAML ve Manifest Anatomisi — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 04</span><h1 id="yaml-ve-manifest-anatomisi">YAML ve Manifest Anatomisi<a class="headerlink" href="#yaml-ve-manifest-anatomisi" title="Permanent link">#</a></h1>
+<p>Kubernetes'e ne istediğinizi çoğunlukla <strong>manifest</strong> adı verilen YAML dosyalarıyla söylersiniz. Bir manifest, kahve dükkânının uygulamasından sipariş vermeye benzer: "yulaf sütlü olsun, şu sos olsun, üstte biraz boşluk kalsın" der gibi, <strong>ne istediğinizi ve nasıl bir araya getirilmesini istediğinizi</strong> yazarsınız. Bu bölümde önce YAML söz dizimini, sonra her manifestin ortak iskeletini ve Kubernetes API sürümlerini öğreneceğiz.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#yaml-temelleri">YAML temelleri</a></li><li><a href="#her-manifestin-iskeleti">Her manifestin iskeleti</a></li><li><a href="#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a></li><li><a href="#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a></li><li><a href="#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a></li><li><a href="#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></li></ul></div>
+
+<h2 id="yaml-temelleri">YAML temelleri<a class="headerlink" href="#yaml-temelleri" title="Permanent link">#</a></h2>
+<p><strong>YAML</strong>, insan gözüyle okunabilir olmayı hedefleyen düz metin bir formattır. Bilmeniz gereken iki temel veri tipi vardır.</p>
+<h3 id="listeler-lists-sequences">Listeler (lists / sequences)<a class="headerlink" href="#listeler-lists-sequences" title="Permanent link">#</a></h3>
+<p>Market listesi gibi düşünün. Virgülle ayırmak yerine YAML'da <strong>her öğenin başına bir tire (<code>-</code>)</strong> konur:</p>
+<pre><code class="language-yaml">- eggs
+- bread
+- broccoli
+- ice cream
+</code></pre>
+<h3 id="sozlukler-dictionaries-mappings">Sözlükler (dictionaries / mappings)<a class="headerlink" href="#sozlukler-dictionaries-mappings" title="Permanent link">#</a></h3>
+<p><strong>Key-value</strong> çiftleridir; <strong>iki nokta üst üste</strong> (<code>:</code>) key'i value'dan ayırır. Listelerin aksine <strong>sıra önemli değildir</strong>. Value'lar metin, sayı veya boolean olabilir:</p>
+<pre><code class="language-yaml">flavor: chocolate
+brand: Hershey's
+expiration: 2025-06-30
+lactose_free: true
+calories: 1000
+</code></pre>
+<h3 id="ic-ice-yapi-ve-girinti">İç içe yapı ve girinti<a class="headerlink" href="#ic-ice-yapi-ve-girinti" title="Permanent link">#</a></h3>
+<p>Asıl güç (ve zorluk) bu yapılar iç içe girdiğinde başlar. Yukarıdaki alanların hepsi dondurmamızı tarif ediyorsa, <code>ice_cream</code> key'inin value'su bu alanların tamamıdır. Bunu <strong>girintiyle</strong> ifade ederiz. <strong>YAML'da girinti hayati önem taşır ve sahipliği (ownership) belirtir.</strong></p>
+<pre><code class="language-yaml">ice_cream:
+  flavor: chocolate
+  brand: Hershey's
+  expiration: 2025-06-30
+  toppings:          # ice_cream'in altındaki başka bir key
+    - sprinkles      # toppings'in value'su bir liste
+    - fudge
+    - cherry
+    - whipped cream
+</code></pre>
+<p>Kurallar:</p>
+<ul>
+<li>Key, iki nokta, ardından value.</li>
+<li><strong>Girinti</strong>, neyin neyin içinde olduğunu gösterir (Tab değil, boşluk kullanın).</li>
+<li><strong>Tire</strong>, bir listenin öğesini başlatır.</li>
+<li><strong>Boşluklar önemlidir</strong>: tek bir yanlış girinti, bir satırın neye ait olduğunu değiştirir ve dosyayı geçersiz kılar.</li>
+<li>Üç tire (<code>---</code>) aynı dosyada <strong>birden çok YAML belgesini</strong> birbirinden ayırır. Böylece örneğin bir Deployment ile onun Service'ini tek dosyada tutabilirsiniz.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Pratik ipuçları</p>
+<ul>
+<li>200 satırlık uzun bir yapılandırmada girinti hatasını bulmak için çevrim içi bir <strong>YAML validator</strong> kullanabilirsiniz.</li>
+<li>Notepad++/VS Code gibi editörlerdeki katlama (collapse) düğmeleri, hangi verinin hangi key'e ait olduğunu görsel olarak gösterir.</li>
+<li>Manifestlerdeki <strong>her girinti ve tire bir nedenle oradadır</strong>.</li>
+</ul>
+</div>
+<h2 id="her-manifestin-iskeleti">Her manifestin iskeleti<a class="headerlink" href="#her-manifestin-iskeleti" title="Permanent link">#</a></h2>
+<p>YAML ile Kubernetes nesnelerini tarif eden dosyaya <strong>manifest</strong> (veya "Kubernetes configuration file") denir. Uzun ve korkutucu görünenler dâhil <strong>tüm manifestler aynı şekilde çalışır</strong>; birini öğrendiğinizde diğerleri de anlam kazanır.</p>
+<figure><img src="../assets/frames/v4-config-dosyasi-3-parca.jpg" alt="Her yapılandırma dosyasının parçaları: en üstte apiVersion ve kind, ardından metadata ve specification. Deployment için apiVersion apps/v1, Service için v1." loading="lazy"><figcaption>Her yapılandırma dosyasının parçaları: en üstte apiVersion ve kind, ardından metadata ve specification. Deployment için apiVersion apps/v1, Service için v1.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 1:03:30</span></figcaption></figure>
+<pre><code class="language-yaml">apiVersion: v1          # Bu nesne türünü tanımlayan API grubunun/sürümünün adı
+kind: Pod               # Nesnenin türü (büyük/küçük harf duyarlı!)
+metadata:               # Nesneyi tanımlayan bilgiler
+  name: nginx
+  namespace: default    # (opsiyonel) hangi namespace
+  labels:               # (opsiyonel) etiketler
+    app: nginx
+spec:                   # specification: desired state, &quot;siparişiniz&quot;
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiVersion</code></td>
+<td>Bu <code>kind</code>'ı tanımlayan Kubernetes API parçası. Her bileşenin farklı bir API sürümü vardır; bakmanız gerekir (Pod/Service/ConfigMap/Secret için <code>v1</code>, Deployment/StatefulSet için <code>apps/v1</code>, Ingress/NetworkPolicy için <code>networking.k8s.io/v1</code>).</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Nesne türü: <code>Pod</code>, <code>Deployment</code>, <code>Service</code>… <strong>Büyük/küçük harf duyarlıdır</strong>: <code>pod</code> yazarsanız büyük sorun çıkar. CamelCase önemlidir (<code>ConfigMap</code>, <code>configMapKeyRef</code>, <code>PersistentVolumeClaim</code>).</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>Nesnenin kimliği: <code>name</code>, <code>namespace</code>; ileride <code>labels</code> ve <code>annotations</code> da buraya girer. Girintiye dikkat: <code>metadata</code> altına girintili olan her şey ona aittir.</td>
+</tr>
+<tr>
+<td><code>spec</code></td>
+<td><em>Specification</em>'ın kısaltması; <strong>desired state</strong>. İçindeki alanlar <code>kind</code>'a özgüdür: Deployment'ın kendi alanları, Service'in kendi alanları vardır. (ConfigMap ve Secret gibi bazı nesnelerde <code>spec</code> yerine <code>data</code> bulunur.)</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><strong>Siz yazmazsınız.</strong> Cluster tarafından otomatik eklenir ve sürekli güncellenir (aşağıda).</td>
+</tr>
+</tbody>
+</table>
+<p>Pod <code>spec</code>'indeki <code>containers</code> alanının tireyle başladığına dikkat edin: tire liste öğesi demektir, yani bir pod'a <strong>birden çok container</strong> koyabilirsiniz. <code>ports</code> için de aynısı geçerlidir.</p>
+<div class="admonition warning">
+<p class="admonition-title">En dikkat edilmesi gereken alan: image</p>
+<p>Image adında yapacağınız bir yazım hatası (ör. <code>ngnix</code>) Kubernetes'in image'ı bulamamasına ve pod'un hata vermesine yol açar. Herkesin başına gelir; önceden uyarılan önceden silahlanmış sayılır.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Manifestleri sıfırdan yazmayın</p>
+<p>Özellikle başlangıçta manifestleri <strong>doğrudan kaynağından</strong> alın: <code>kubernetes.io</code> dokümantasyonunda aradığınız nesneyi (ör. "pods") aratın; sayfalarda her kullanım şekli için hazır manifestler ve açıklamalar bulunur. Sınavda da en çok zaman kazandıran yöntem budur. Ayrıca <code>kubectl explain pod.spec.containers</code> gibi komutlar alanların anlamını terminalde gösterir.</p>
+</div>
+<h2 id="spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek<a class="headerlink" href="#spec-ve-status-istenen-ve-gercek" title="Permanent link">#</a></h2>
+<p>Her yapılandırmanın üçüncü parçası olan <strong>status</strong>, Kubernetes tarafından otomatik üretilir. Kubernetes <strong>desired state</strong> (spec) ile <strong>actual state</strong>'i (status) sürekli karşılaştırır; eşleşmiyorsa düzeltilecek bir şey olduğunu bilir ve düzeltmeye çalışır. Bu, Kubernetes'in <strong>self-healing</strong> özelliğinin temelidir.</p>
+<p>Örneğin <code>replicas: 2</code> dediniz; status bir noktada yalnızca bir replikanın çalıştığını gösterirse Kubernetes spec ile karşılaştırır ve bir replika daha oluşturur.</p>
+<p><strong>Status bilgisi nereden gelir?</strong> Cluster'ın beyni <strong>etcd</strong>'den. etcd her an her bileşenin güncel durumunu tutar.</p>
+<ul>
+<li><code>kubectl apply</code> bir nesneyi <strong>created</strong> olarak raporladığında bu yalnızca API server'ın onu <strong>kabul edip sakladığı</strong> anlamına gelir: bir istek, hazır bir uygulama değil.</li>
+<li>Siz spec'i (istenen tarafı) yazarsınız; cluster status'u (çalışan tarafı) yazar. Bir Deployment'ın status'u hazır replikalarını sayar ve oluşturulduğu anda bu sayı <strong>sıfırdır</strong>.</li>
+</ul>
+<p>Status'u görmek için nesnenin cluster'daki güncel hâlini YAML olarak alabilirsiniz:</p>
+<pre><code class="language-bash">kubectl get deployment nginx-deployment -o yaml &gt; nginx-deployment-result.yaml
+</code></pre>
+<p>Bu dosyada sizin yazmadığınız birçok alan görürsünüz: <code>status</code> bölümü (kaç replika çalışıyor, durumları), <code>metadata</code>'ya eklenen <code>creationTimestamp</code>, <code>uid</code> gibi alanlar ve <code>spec</code>'e eklenen varsayılan değerler. Status bölümü hata ayıklarken de işe yarar.</p>
+<div class="admonition note">
+<p class="admonition-title">Mevcut bir nesneyi kopyalarken</p>
+<p>Böyle bir çıktıyı (ör. otomatik betiklerle) başka bir deployment oluşturmak için şablon olarak kullanacaksanız, önce bu <strong>otomatik üretilmiş alanları temizlemeniz</strong> gerekir.</p>
+</div>
+<h2 id="manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?<a class="headerlink" href="#manifestleri-nerede-saklamali" title="Permanent link">#</a></h2>
+<p>Yaygın uygulama, yapılandırma dosyalarını <strong>uygulama kodunuzla birlikte</strong> saklamaktır; çünkü deployment ve service uygulamanıza uygulanacaktır. Bu, <strong>Infrastructure as Code</strong> yaklaşımının parçasıdır. Alternatif olarak yalnızca yapılandırma dosyaları için ayrı bir Git deposu da tutabilirsiniz. Yapılandırmaları Git'te tutmak size <strong>hangi kaynakları oluşturduğunuzun geçmişini</strong> de verir.</p>
+<h2 id="imperative-ve-declarative-yonetim">Imperative ve declarative yönetim<a class="headerlink" href="#imperative-ve-declarative-yonetim" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Yaklaşım</th>
+<th>Örnek</th>
+<th>Ne zaman?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imperative</strong> (komutla)</td>
+<td><code>kubectl run nginx --image=nginx</code>, <code>kubectl create deployment ...</code>, <code>kubectl create namespace demo</code></td>
+<td>Hızlı denemeler, sınavlar. Ama yapılandırılacak çok şey olduğunda tüm seçenekleri komut satırına yazmak pratik değildir.</td>
+</tr>
+<tr>
+<td><strong>Declarative</strong> (dosyayla)</td>
+<td><code>kubectl apply -f nginx-deployment.yaml</code></td>
+<td>Gerçek projeler. Tüm yapılandırma bir dosyada toplanır ve kubectl'e "bu dosyayı uygula" denir.</td>
+</tr>
+</tbody>
+</table>
+<p><code>kubectl apply -f &lt;dosya&gt;</code> (f = file) dosyadaki durumu cluster'a <strong>uygular</strong>:</p>
+<ul>
+<li>Nesne <strong>yoksa oluşturur</strong> (<code>created</code>).</li>
+<li>Nesne <strong>varsa günceller</strong> (<code>configured</code>). Kubernetes, nesnenin zaten var olduğunu algılar ve yenisini oluşturmak yerine günceller.</li>
+<li>Değişiklik yoksa <code>unchanged</code> der.</li>
+</ul>
+<p><code>kubectl create -f</code> ise yalnızca oluşturur; nesne varsa hata verir. Bu yüzden <code>apply</code> daha sık kullanılır ve Kubernetes'i <strong>declarative</strong> yapan da budur. Aynı dosyayla silmek için <code>kubectl delete -f &lt;dosya&gt;</code> kullanılır.</p>
+<h2 id="api-surumleri-ve-deprecation">API sürümleri ve deprecation<a class="headerlink" href="#api-surumleri-ve-deprecation" title="Permanent link">#</a></h2>
+<p>Kubernetes'te tek bir API yoktur; her biri farklı nesne türlerini yapılandırmak için tasarlanmış <strong>birçok API</strong> vardır. <code>v1</code> en eski ve en "ilkel" çekirdek API'dir ve pod oluşturmada yetkindir. <code>apiVersion</code> değerini doğru yazmazsanız <em>"bu API sürümü bu nesne türünü desteklemiyor"</em> türünden bir hata alırsınız.</p>
+<p>Şu senaryoyu hayal edin: Dün çalışan bir manifest vardı. Bugün daha yeni bir Kubernetes sürümüyle yeni bir cluster kurdunuz ve manifest artık çalışmıyor:</p>
+<pre><code class="language-text">error: resource mapping not found for name: &quot;nginx&quot; namespace: &quot;&quot; from &quot;pod.yaml&quot;:
+no matches for kind &quot;Pod&quot; in version &quot;honkabonka&quot;
+</code></pre>
+<p>(Elbette <code>honkabonka</code> diye bir API sürümü yok; ama mesajın anlamı gerçek.) Neden? <strong>Kubernetes'i yükselttiğinizde yükselttiğiniz şey aslında API'leridir</strong>: farklı kaynak türlerini tanıma, yapılandırma ve yönetme yetenekleri değişir. Bunun sonuçları:</p>
+<ul>
+<li>Bir nesnenin <code>apiVersion</code>'ı değişebilir. Örneğin <strong>Deprecated API Migration Guide</strong>'a göre <strong>1.32</strong> sürümünde <em>flow control</em> kaynakları (<code>FlowSchema</code>, <code>PriorityLevelConfiguration</code>) için <code>flowcontrol.apiserver.k8s.io/v1beta3</code> kaldırıldı, <code>v1</code> kullanılmalı.</li>
+<li>Alanların anlamı veya varsayılan değeri değişebilir. Aynı rehber nokta notasyonuyla (<code>spec.limited.nominalConcurrencyShares</code>) bir alanın varsayılan değerinin değiştiğini belirtir.</li>
+<li>Bazı alanlar eklenir, bazıları kaldırılır.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Cluster yükseltmesinden önce manifestlerinizi <strong>Deprecated API Migration Guide</strong> ile karşılaştırın. Herkes cluster yükseltmekten nefret eder; ama bu kontrol işi çok kolaylaştırır. Cluster'ınızın desteklediği sürümleri görmek için <code>kubectl api-versions</code> ve <code>kubectl api-resources</code> komutlarını kullanabilirsiniz.</p>
+</div><nav class="pager"><a class="prev" href="03-kurulum-minikube-kubectl.html"><small>← Önceki bölüm</small>Yerel Kurulum: minikube ve kubectl</a><a class="next" href="05-pod-ve-kubectl.html"><small>Sonraki bölüm →</small>Pod ve Temel kubectl Komutları</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Helm chart yapısı ve değer birleştirme">
+<title>Helm chart yapısı ve değer birleştirme</title>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#546e7a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/></marker><marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="sgr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="so" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a1b9a"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker><marker id="st" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker></defs>
+<rect x="0" y="0" width="1100" height="560" rx="16" fill="#ffffff"/>
+<text x="550.0" y="38" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2937" font-weight="700" text-anchor="middle">Helm: Chart + Values → Manifest → Release</text>
+<text x="550.0" y="62" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" font-weight="normal" text-anchor="middle">Paket yöneticisi + templating engine + release yönetimi</text>
+<rect x="30" y="90" width="300" height="300" rx="14" fill="#f7faff" stroke="#326ce5" stroke-width="1.5" opacity="1"/>
+<text x="44" y="110" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#326ce5" font-weight="700" text-anchor="start">mychart/</text>
+<rect x="50" y="120" width="260" height="42" rx="8" fill="#fff" stroke="#326ce5" stroke-width="1.2" opacity="1"/>
+<text x="62" y="138" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">Chart.yaml</text>
+<text x="62" y="154" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">ad, sürüm, bağımlılıklar</text>
+<rect x="50" y="172" width="260" height="42" rx="8" fill="#fff" stroke="#326ce5" stroke-width="1.2" opacity="1"/>
+<text x="62" y="190" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">values.yaml</text>
+<text x="62" y="206" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">varsayılan değerler</text>
+<rect x="50" y="224" width="260" height="42" rx="8" fill="#fff" stroke="#326ce5" stroke-width="1.2" opacity="1"/>
+<text x="62" y="242" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">charts/</text>
+<text x="62" y="258" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">bağımlı chart'lar</text>
+<rect x="50" y="276" width="260" height="42" rx="8" fill="#fff" stroke="#326ce5" stroke-width="1.2" opacity="1"/>
+<text x="62" y="294" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">templates/</text>
+<text x="62" y="310" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">{{ .Values.x }} içeren YAML'lar</text>
+<rect x="50" y="328" width="260" height="42" rx="8" fill="#fff" stroke="#326ce5" stroke-width="1.2" opacity="1"/>
+<text x="62" y="346" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">README / LICENSE</text>
+<text x="62" y="362" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start">isteğe bağlı</text>
+<rect x="380" y="90" width="190" height="64" rx="10" fill="#e8f0fe" stroke="#326ce5" stroke-width="1.5" opacity="1"/>
+<text x="475.0" y="119.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">values.yaml</text>
+<text x="475.0" y="137.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">version: 1.0.0, port: 8080</text>
+<rect x="380" y="170" width="190" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="475.0" y="199.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">-f my-values.yaml</text>
+<text x="475.0" y="217.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">version: 2.0.0</text>
+<rect x="380" y="250" width="190" height="64" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5" opacity="1"/>
+<text x="475.0" y="279.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">--set key=value</text>
+<text x="475.0" y="297.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">komut satırı</text>
+<rect x="620" y="160" width="170" height="84" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5" opacity="1"/>
+<text x="705.0" y="191.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">.Values</text>
+<text x="705.0" y="209.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">birleştirilmiş nesne</text>
+<text x="705.0" y="225.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">(merge)</text>
+<line x1="572" y1="122" x2="618" y2="202" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ap)"/>
+<line x1="572" y1="202" x2="618" y2="202" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ap)"/>
+<line x1="572" y1="282" x2="618" y2="202" stroke="#6a1b9a" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="620" y="290" width="170" height="70" rx="10" fill="#e8f0fe" stroke="#326ce5" stroke-width="1.5" opacity="1"/>
+<text x="705.0" y="322.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">templates/</text>
+<text x="705.0" y="340.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">şablonlar</text>
+<rect x="840" y="200" width="230" height="84" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5" opacity="1"/>
+<text x="955.0" y="231.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Geçerli K8s manifestleri</text>
+<text x="955.0" y="249.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">Deployment, Service,</text>
+<text x="955.0" y="265.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">ConfigMap, StatefulSet…</text>
+<line x1="792" y1="202" x2="838" y2="232" stroke="#2e7d32" stroke-width="2" marker-end="url(#agr)"/>
+<line x1="792" y1="325" x2="838" y2="256" stroke="#2e7d32" stroke-width="2" marker-end="url(#agr)"/>
+<text x="955" y="190" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#2e7d32" font-weight="700" text-anchor="middle">helm install</text>
+<line x1="955" y1="286" x2="955" y2="318" stroke="#2e7d32" stroke-width="2" marker-end="url(#agr)"/>
+<rect x="840" y="320" width="230" height="56" rx="10" fill="#e0f7fa" stroke="#00838f" stroke-width="1.5" opacity="1"/>
+<text x="955.0" y="345.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Kubernetes cluster</text>
+<text x="955.0" y="363.25" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="middle">release: my-app</text>
+<rect x="30" y="410" width="1040" height="125" rx="14" fill="#f5fdfe" stroke="#00838f" stroke-width="1.5" opacity="1"/>
+<text x="44" y="430" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#00838f" font-weight="700" text-anchor="start">Release geçmişi (helm history)</text>
+<circle cx="78" cy="480" r="16" fill="#00838f"/>
+<text x="78" y="485" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="104" y="476" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">helm install</text>
+<text x="104" y="495" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">chart kuruldu</text>
+<line x1="270" y1="480" x2="314" y2="480" stroke="#00838f" stroke-width="2" marker-end="url(#at)"/>
+<circle cx="338" cy="480" r="16" fill="#00838f"/>
+<text x="338" y="485" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="364" y="476" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">helm upgrade</text>
+<text x="364" y="495" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">v1.0.0'a yükseltildi</text>
+<line x1="530" y1="480" x2="574" y2="480" stroke="#00838f" stroke-width="2" marker-end="url(#at)"/>
+<circle cx="598" cy="480" r="16" fill="#00838f"/>
+<text x="598" y="485" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="624" y="476" font-family="'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">helm rollback 1</text>
+<text x="624" y="495" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">1'e geri alındı</text>
+<text x="905" y="470" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#c62828" font-weight="600" text-anchor="middle">Helm 2: Tiller (cluster içi, fazla yetki)</text>
+<text x="905" y="492" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#2e7d32" font-weight="600" text-anchor="middle">Helm 3: yalnızca helm binary</text>
+</svg>

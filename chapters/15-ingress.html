@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingress — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 15</span><h1 id="ingress-alan-adi-ve-https-ile-dis-erisim">Ingress: Alan Adı ve HTTPS ile Dış Erişim<a class="headerlink" href="#ingress-alan-adi-ve-https-ile-dis-erisim" title="Permanent link">#</a></h1>
+<p>Bir önceki bölümde uygulamayı NodePort veya LoadBalancer Service ile dışarı açtık. Ama gerçek bir ürün <code>http://192.168.0.12:31234</code> gibi bir adreste yaşamaz. Bu bölümde <strong>Ingress</strong> ile alan adı, path tabanlı yönlendirme ve <strong>HTTPS</strong> yapılandırmayı öğreneceğiz.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#external-service-yerine-ingress">External Service yerine Ingress</a></li><li><a href="#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a></li><li><a href="#ingress-controller">Ingress Controller</a></li><li><a href="#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a></li><li><a href="#default-backend">Default backend</a></li><li><a href="#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a></li><li><a href="#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></li></ul></div>
+
+<h2 id="external-service-yerine-ingress">External Service yerine Ingress<a class="headerlink" href="#external-service-yerine-ingress" title="Permanent link">#</a></h2>
+<p>Bir pod'unuz ve onun Service'i (<code>my-app-service</code>) olan basit bir cluster düşünün. Bir UI uygulamasının tarayıcıdan erişilebilir olması gerekir. Kolay yol bir <strong>external service</strong>'tir (NodePort/LoadBalancer): uygulamaya HTTP protokolüyle, <strong>node'un IP adresi ve port</strong> ile erişirsiniz. Bu, test için veya bir şeyi hızlıca denemek için iyidir; ama nihai ürün böyle görünmemelidir.</p>
+<p>Nihai ürün şöyle olmalıdır:</p>
+<ul>
+<li>Uygulama için bir <strong>alan adı</strong> (<code>https://my-app.com</code>),</li>
+<li><strong>HTTPS</strong> ile güvenli bağlantı.</li>
+</ul>
+<p>Bunun yolu <strong>Ingress</strong> bileşenidir. External service yerine bir <strong>internal service</strong> (ClusterIP) kullanırsınız; uygulamayı IP ve port üzerinden açmazsınız. Tarayıcıdan gelen istek önce <strong>Ingress</strong>'e ulaşır, Ingress onu <strong>internal service</strong>'e yönlendirir, oradan da pod'a ulaşır.</p>
+<pre class="mermaid">flowchart LR
+    B[Tarayıcı&lt;br/&gt;https://my-app.com] --&gt; I[my-app Ingress]
+    I --&gt; S[my-app-service&lt;br/&gt;ClusterIP]
+    S --&gt; P1[my-app pod]
+    S --&gt; P2[my-app pod]
+</pre>
+<p>Birden çok web sitesi, site adına veya path'e göre bir Service seçen web trafiği yönlendirme kurallarıyla <strong>tek bir giriş noktasını paylaşabilir</strong>. Ingress, bu kurallar için bir Kubernetes nesnesidir.</p>
+<h2 id="external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri<a class="headerlink" href="#external-service-ve-ingress-manifestleri" title="Permanent link">#</a></h2>
+<p>Karşılaştırma için önce bir external service:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-external-service
+spec:
+  selector:
+    app: myapp
+  type: LoadBalancer        # dışarı açılır, harici bir IP atanır
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+    nodePort: 30510         # kullanıcının uygulamaya eriştiği port (30000-32767)
+</code></pre>
+<p>Ingress ile söz dizimi farklıdır:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myapp-ingress
+spec:
+  rules:                         # yönlendirme kuralları
+  - host: myapp.com              # kullanıcının tarayıcıya yazdığı adres
+    http:                        # isteğin internal service'e İLETİLDİĞİ protokol
+      paths:
+      - path: /                  # alan adından sonraki URL path'i
+        pathType: Prefix
+        backend:                 # isteğin yönlendirileceği hedef
+          service:
+            name: myapp-internal-service   # internal service'in adı
+            port:
+              number: 8080                 # internal service'in portu
+</code></pre>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-internal-service
+spec:
+  selector:
+    app: myapp
+  ports:                 # type yok → varsayılan ClusterIP; nodePort yok
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+</code></pre>
+<p>Dikkat edilecekler:</p>
+<ul>
+<li><strong><code>rules</code></strong>: host'a gelen tüm isteklerin hangi internal service'e iletileceğini tanımlar.</li>
+<li><strong><code>path</code></strong>: alan adından sonraki her şey (<code>/whatever</code>). Birden çok path kuralı tanımlanabilir (aşağıda).</li>
+<li><strong><code>http</code></strong>: Bu, tarayıcının kullandığı protokolle (https) <strong>karışmamalıdır</strong>. Burada tanımlanan, isteğin <strong>internal service'e iletildiği</strong> protokoldür, yani ikinci adım.</li>
+<li><strong><code>backend.service.name</code></strong>, internal service'in adıyla; <strong><code>port</code></strong>, internal service'in portuyla eşleşmelidir.</li>
+<li>External ve internal service arasındaki fark: internal service'te <strong>üçüncü port (<code>nodePort</code>) yoktur</strong> ve tür <code>LoadBalancer</code> değil, varsayılan <code>ClusterIP</code>'dir.</li>
+<li><strong><code>host</code></strong>, geçerli bir alan adı olmalıdır ve bu alan adını, Kubernetes cluster'ınıza <strong>giriş noktası</strong> olan node'un IP adresine (veya cluster dışında giriş noktası olarak yapılandırdığınız sunucunun IP adresine) eşlemeniz gerekir.</li>
+</ul>
+<h2 id="ingress-controller">Ingress Controller<a class="headerlink" href="#ingress-controller" title="Permanent link">#</a></h2>
+<p>Ingress bileşenini tek başına oluşturmak, yönlendirme kurallarının çalışması için <strong>yeterli değildir</strong>. Ek olarak Ingress'in bir <strong>uygulamasına (implementation)</strong> ihtiyacınız vardır: <strong>Ingress controller</strong>.</p>
+<figure><img src="../assets/frames/v4-ingress-controller.jpg" alt="Ingress controller pod'u: tüm kuralları değerlendirir, yönlendirmeleri yönetir ve cluster'a giriş noktasıdır. İstek my-app ingress → my-app service → my-app pod yolunu izler." loading="lazy"><figcaption>Ingress controller pod'u: tüm kuralları değerlendirir, yönlendirmeleri yönetir ve cluster'a giriş noktasıdır. İstek my-app ingress → my-app service → my-app pod yolunu izler.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 2:08:30</span></figcaption></figure>
+<p>Ingress controller, Kubernetes cluster'ınızın node'unda çalışan <strong>başka bir pod (veya pod kümesi)</strong> dir ve Ingress kurallarının değerlendirilmesini ve işlenmesini yapar:</p>
+<ul>
+<li>Cluster'da tanımladığınız <strong>tüm kuralları değerlendirir</strong> (50 kuralınız veya 50 Ingress bileşeniniz olabilir) ve belirli bir istek için hangi yönlendirme kuralının geçerli olduğuna karar verir.</li>
+<li>Tüm <strong>yönlendirmeleri</strong> yönetir.</li>
+<li>Yapılandırdığınız alan adı veya alt alan adlarına gelen tüm istekler için cluster'a <strong>giriş noktasıdır (entrypoint)</strong>.</li>
+</ul>
+<p>Bu uygulamayı kurmak için birçok farklı <strong>üçüncü taraf</strong> uygulama arasından seçim yapmanız gerekir. Kubernetes'in kendisine ait olanı <strong>Kubernetes NGINX Ingress Controller</strong>'dır; başkaları da vardır. Ingress controller kurulduktan sonra Ingress kuralları oluşturabilirsiniz ve tüm yapılandırma çalışır.</p>
+<div class="admonition info">
+<p class="admonition-title">Ingress API ve Gateway API</p>
+<p>Ingress API hâlâ çalışır ama artık <strong>yeni özellik almaz</strong> (dondurulmuştur). <strong>Gateway API</strong>, yeni özelliklerin eklendiği daha yeni yönlendirme nesneleri kümesidir; o da kurmanız gereken bir controller gerektirir.</p>
+</div>
+<h3 id="clusterin-onundeki-giris-noktasi">Cluster'ın önündeki giriş noktası<a class="headerlink" href="#clusterin-onundeki-giris-noktasi" title="Permanent link">#</a></h3>
+<p>Cluster'ın dış istekleri alacak şekilde kurulumunu anlamak önemlidir. Bu, cluster'ınızın çalıştığı ortama bağlıdır:</p>
+<pre class="mermaid">flowchart LR
+    subgraph Bulut[&quot;Bulut sağlayıcı (AWS, Google Cloud, Linode…)&quot;]
+      B1[Tarayıcı] --&gt; LB[Cloud Load Balancer] --&gt; IC1[Ingress Controller] --&gt; S1[Service] --&gt; P1[Pod]
+    end
+    subgraph BareMetal[&quot;Bare metal&quot;]
+      B2[Tarayıcı] --&gt; PX[&quot;Harici proxy sunucu&lt;br/&gt;(tek public IP)&quot;] --&gt; IC2[Ingress Controller] --&gt; S2[Service] --&gt; P2[Pod]
+    end
+</pre>
+<ul>
+<li><strong>Bulut ortamı</strong>: Sağlayıcının kendi uyguladığı bir <strong>cloud load balancer</strong> vardır. Tarayıcıdan gelen istekler önce bu LB'ye, oradan Ingress controller'a gider. Tek yol bu değildir ama en yaygın stratejilerden biridir. Avantajı: load balancer'ı kendiniz uygulamak zorunda kalmazsınız; minimum çabayla çalışır hâlde olur.</li>
+<li><strong>Bare metal ortam</strong>: Bu kısmı kendiniz yapmanız gerekir: cluster'ın içinde ya da dışında ayrı bir sunucu olarak bir giriş noktası yapılandırırsınız. Türlerden biri, load balancer ve giriş noktası rolünü üstlenen yazılım veya donanım bir <strong>harici proxy sunucusudur</strong>. Bu ayrı sunucuya <strong>public IP</strong> verilir ve istekleri kabul etmek için portlar açılır; dışarıdan erişilebilen <strong>tek</strong> sunucu budur. Kubernetes cluster'ındaki sunucuların hiçbirinin public IP'si olmaz: <strong>çok iyi bir güvenlik uygulaması</strong>.</li>
+</ul>
+<h2 id="minikubeda-uygulamali-dashboard-icin-ingress">Minikube'da uygulamalı: Dashboard için Ingress<a class="headerlink" href="#minikubeda-uygulamali-dashboard-icin-ingress" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">minikube addons enable ingress        # Kubernetes NGINX Ingress Controller'ı otomatik başlatır
+kubectl get pod -n kube-system        # (yeni sürümlerde: -n ingress-nginx) nginx ingress controller pod'u
+</code></pre>
+<p>Bu, production'da da güvenle kullanabileceğiniz üçüncü taraf uygulamalardan biridir; minikube onu kutudan çıktığı gibi sunar. Minikube cluster'ında <strong>Kubernetes Dashboard</strong> var ama şu an dışarıdan erişilemiyor. Onun internal service'i ve pod'u zaten olduğu için bir alan adıyla tarayıcıdan erişmek üzere bir Ingress kuralı oluşturacağız:</p>
+<pre><code class="language-bash">minikube dashboard --url    # (dashboard addon'u ilk kez etkinleştirir)
+kubectl get all -n kubernetes-dashboard
+</code></pre>
+<pre><code class="language-yaml"># dashboard-ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dashboard-ingress
+  namespace: kubernetes-dashboard     # service ve pod ile AYNI namespace
+spec:
+  rules:
+  - host: dashboard.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: kubernetes-dashboard   # internal service (ClusterIP)
+            port:
+              number: 80                 # service'in dinlediği port
+</code></pre>
+<pre><code class="language-bash">kubectl apply -f dashboard-ingress.yaml
+kubectl get ingress -n kubernetes-dashboard --watch   # ADDRESS sütununun dolmasını bekleyin
+# NAME                CLASS   HOSTS           ADDRESS          PORTS
+# dashboard-ingress   nginx   dashboard.com   192.168.64.5     80
+</code></pre>
+<p><code>dashboard.com</code> uydurma bir ad; hiçbir yerde kayıtlı değil ve hangi IP'ye çözüleceğini de yapılandırmadık. <strong>Bunu her zaman yapılandırmanız gerekir.</strong> Yerel olarak <code>/etc/hosts</code> dosyasının sonuna eşlemeyi ekleyin:</p>
+<pre><code class="language-bash">sudo sh -c 'echo &quot;192.168.64.5 dashboard.com&quot; &gt;&gt; /etc/hosts'
+</code></pre>
+<p>Artık tarayıcıda <code>dashboard.com</code> yazdığınızda istek minikube cluster'ına gelir, Ingress controller'a verilir, controller tanımladığımız kuralı değerlendirir ve isteği Service'e iletir: Kubernetes Dashboard açılır.</p>
+<h2 id="default-backend">Default backend<a class="headerlink" href="#default-backend" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">kubectl describe ingress dashboard-ingress -n kubernetes-dashboard
+# Default backend:  default-http-backend:80 (&lt;error: endpoints &quot;default-http-backend&quot; not found&gt;)
+</code></pre>
+<p>Cluster'a gelen ve <strong>hiçbir kurala eşlenmeyen</strong> (hiçbir Service'e yönlendirme kuralı olmayan) bir istek bu <strong>default backend</strong> tarafından karşılanır. Bu Service tanımlı değilse Kubernetes isteği iletmeye çalışır, bulamaz ve varsayılan bir hata yanıtı alırsınız (ör. tanımlamadığınız bir path için "404 page not found").</p>
+<p>İyi bir kullanımı: sayfa bulunamadığında <strong>özel hata mesajları</strong> tanımlamak. Böylece kullanıcılar anlamlı bir hata mesajı veya ana sayfaya yönlendirildikleri özel bir sayfa görür. Yapmanız gereken, <strong>aynı adla (<code>default-http-backend</code>) ve port numarasıyla</strong> bir internal service ve özel hata yanıtını gönderen bir pod/uygulama oluşturmaktır:</p>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Service
+metadata:
+  name: default-http-backend
+spec:
+  selector:
+    app: default-response-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+</code></pre>
+<h2 id="gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları<a class="headerlink" href="#gelismis-yonlendirme-senaryolari" title="Permanent link">#</a></h2>
+<h3 id="ayni-host-birden-cok-path">Aynı host, birden çok path<a class="headerlink" href="#ayni-host-birden-cok-path" title="Permanent link">#</a></h3>
+<p>Google'ın tek bir alan adı ama birçok servisi vardır: Analytics, Shopping, Calendar, Gmail… Hepsi aynı alan adıyla erişilebilen ayrı uygulamalardır. Benzer şekilde aynı ekosistemin parçası olan iki ayrı uygulamayı ayrı URL'lerde sunmak isterseniz:</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: simple-fanout-example
+spec:
+  rules:
+  - host: myapp.com
+    http:
+      paths:
+      - path: /analytics          # myapp.com/analytics
+        pathType: Prefix
+        backend:
+          service:
+            name: analytics-service
+            port:
+              number: 3000
+      - path: /shopping           # myapp.com/shopping
+        pathType: Prefix
+        backend:
+          service:
+            name: shopping-service
+            port:
+              number: 8080
+</code></pre>
+<h3 id="alt-alan-adlari-subdomain">Alt alan adları (subdomain)<a class="headerlink" href="#alt-alan-adlari-subdomain" title="Permanent link">#</a></h3>
+<p>Bazı şirketler farklı uygulamaları URL path'leri yerine <strong>alt alan adlarıyla</strong> sunar: <code>myapp.com/analytics</code> yerine <code>analytics.myapp.com</code>. Bu durumda tek host ve çok path yerine <strong>birden çok host</strong> olur; her host bir alt alan adını temsil eder ve içinde isteği ilgili servise yönlendiren tek bir path bulunur:</p>
+<pre><code class="language-yaml">spec:
+  rules:
+  - host: analytics.myapp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: analytics-service
+            port:
+              number: 3000
+  - host: shopping.myapp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: shopping-service
+            port:
+              number: 8080
+</code></pre>
+<h2 id="tls-https-yapilandirma">TLS (HTTPS) yapılandırma<a class="headerlink" href="#tls-https-yapilandirma" title="Permanent link">#</a></h2>
+<p>Şimdiye kadar yalnızca HTTP istekleri için Ingress yapılandırması gördük. HTTPS iletimini yapılandırmak çok kolaydır: <code>rules</code> bölümünün üzerine bir <strong><code>tls</code></strong> özniteliği tanımlarsınız; içinde <strong>aynı host</strong> ve cluster'da oluşturmanız gereken, TLS sertifikasını tutan bir <strong>Secret'a referans</strong> (<code>secretName</code>) bulunur.</p>
+<pre><code class="language-yaml">apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tls-example-ingress
+spec:
+  tls:
+  - hosts:
+    - myapp.com
+    secretName: myapp-secret-tls
+  rules:
+  - host: myapp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: myapp-internal-service
+            port:
+              number: 8080
+</code></pre>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Secret
+metadata:
+  name: myapp-secret-tls
+  namespace: default          # Ingress ile AYNI namespace
+type: kubernetes.io/tls       # TLS'e özel Secret türü
+data:
+  tls.crt: base64 ile kodlanmış sertifika içeriği
+  tls.key: base64 ile kodlanmış anahtar içeriği
+</code></pre>
+<p>Üç küçük not:</p>
+<ol>
+<li><code>data</code> altındaki key'ler <strong>tam olarak</strong> <code>tls.crt</code> ve <code>tls.key</code> olarak adlandırılmalıdır.</li>
+<li>Değerler, sertifika veya anahtarın dosya yolu ya da konumu <strong>değil</strong>, <strong>dosya içeriğinin kendisidir</strong>; tüm içeriği base64 ile kodlayıp buraya koyarsınız.</li>
+<li>Secret, <strong>Ingress bileşeniyle aynı namespace'te</strong> oluşturulmalıdır; başka bir namespace'teki Secret'a referans veremezsiniz.</li>
+</ol>
+<p>Bu birkaç satır, o host'a gelen HTTPS isteklerini internal service'e eşlemek için ihtiyacınız olan her şeydir.</p>
+<figure><img src="../assets/diagrams/ingress-akisi.svg" alt="Ingress isteğinin yolculuğu: DNS → giriş noktası → Ingress controller → kural → Service → pod" loading="lazy"><figcaption>Ingress isteğinin yolculuğu: DNS → giriş noktası → Ingress controller → kural → Service → pod<span class="figsrc">Özel diyagram</span></figcaption></figure><nav class="pager"><a class="prev" href="14-service.html"><small>← Önceki bölüm</small>Service ve Cluster İçi Ağ</a><a class="next" href="16-network-policy.html"><small>Sonraki bölüm →</small>NetworkPolicy</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

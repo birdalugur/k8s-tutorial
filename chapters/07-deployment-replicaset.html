@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment ve ReplicaSet — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 07</span><h1 id="deployment-ve-replicaset">Deployment ve ReplicaSet<a class="headerlink" href="#deployment-ve-replicaset" title="Permanent link">#</a></h1>
+<p>"Uygulama nasıl geri gelir?" sorusunun cevabı bu bölümde. Pod'ların hepsi eninde sonunda ölür: trafik dalgalanmaları, hatalar, güncellemeler, node arızaları… Pod'ların kalıcı olmasını beklememelisiniz; ama bir pod gittiğinde <strong>yerine yenisinin gelmesini</strong> istersiniz. Bunu sağlayan nesneler <strong>Deployment</strong> ve onun altındaki <strong>ReplicaSet</strong>'tir.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a></li><li><a href="#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a></li><li><a href="#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a></li><li><a href="#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a></li><li><a href="#deployment-manifesti">Deployment manifesti</a></li><li><a href="#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a></li><li><a href="#rolling-update-ve-rollback">Rolling update ve rollback</a></li><li><a href="#recreate-stratejisi">Recreate stratejisi</a></li><li><a href="#deploymenti-silmek">Deployment&#x27;ı silmek</a></li></ul></div>
+
+<h2 id="neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?<a class="headerlink" href="#neden-ciplak-pod-yetmez" title="Permanent link">#</a></h2>
+<ul>
+<li>Çıplak bir pod'u silerseniz <strong>geri gelmez</strong>; "kurşun geçirmez" olmaktan çok uzaktır.</li>
+<li>Tek bir uygulama pod'una güveniyorsanız, pod çöktüğünde ya da yeni bir image build ettiğiniz için yeniden başlatmanız gerektiğinde kullanıcılar uygulamaya erişemez: <strong>kesinti (downtime)</strong> olur.</li>
+</ul>
+<p>Dağıtık sistemlerin ve container'ların avantajı burada devreye girer: tek bir uygulama pod'una güvenmek yerine her şeyi <strong>birden çok sunucuda replike ederiz</strong>. Başka bir node'da uygulamamızın bir kopyası (replica, klon) çalışır ve o da aynı Service'e bağlıdır. Ama ikinci replikayı oluşturmak için ikinci bir pod yaratmazsınız; bunun yerine pod'unuz için bir <strong>blueprint (şablon)</strong> tanımlar ve <strong>kaç replika</strong> istediğinizi belirtirsiniz. Bu blueprint bileşeni <strong>Deployment</strong>'tır.</p>
+<ul>
+<li>Pod, container'ların üzerindeki bir soyutlama katmanıdır; <strong>Deployment da pod'ların üzerindeki bir soyutlama katmanıdır</strong>: pod'larla etkileşmeyi, onları replike etmeyi ve başka yapılandırmalar yapmayı kolaylaştırır.</li>
+<li><strong>Pratikte pod'larla değil Deployment'larla çalışırsınız</strong>: replika sayısını orada belirtir, gerektiğinde ölçeklersiniz.</li>
+<li>Replikalardan biri ölürse Service istekleri diğerine iletir; uygulama kullanıcı için erişilebilir kalır.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Veritabanları için Deployment uygun mu?</p>
+<p>Durumu (state) olan veritabanları birden çok replika ile çalışacaksa genellikle Deployment yerine <strong>StatefulSet</strong> kullanılır (<a href="13-statefulset.html">Bölüm 13</a>). Tek replikalı bir veritabanı ise Deployment ile çalıştırılabilir (aşağıdaki <strong>Recreate</strong> stratejisine bakın).</p>
+</div>
+<h2 id="katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container<a class="headerlink" href="#katmanlar-deployment-replicaset-pod-container" title="Permanent link">#</a></h2>
+<p>Herkesin söylediği ama teknik olarak tam doğru olmayan bir şey vardır: "Deployment'lar pod oluşturur." Aslında:</p>
+<ol>
+<li><strong>Deployment</strong>, bir uygulamayı <strong>aynı pod'lardan oluşan bir küme</strong> olarak çalıştıran nesnedir. Bir <strong>pod template</strong> (her pod'un yapıldığı tarif) ve bir <strong>replica sayısı</strong> tutar.</li>
+<li>Deployment pod'ları kendisi oluşturmaz; bir <strong>ReplicaSet</strong> oluşturur.</li>
+<li><strong>ReplicaSet</strong>'in tek bir görevi vardır: belirtilen sayıda <strong>aynı pod'u</strong> çalışır tutmak. Controller'ı kendine ait pod'ları sayar; biri silinir veya bozulursa sayı eksik kalır ve ReplicaSet template'ten <strong>yeni bir pod</strong> oluşturur.</li>
+<li>Pod'un hangi node'a gideceğine (aksi belirtilmedikçe) <strong>scheduler</strong> karar verir. ReplicaSet, istenen sayıda replika var olduğu sürece pod'ların nerede olduğuyla ilgilenmez.</li>
+<li>Pod da yine container'ın soyutlamasıdır.</li>
+</ol>
+<figure><img src="../assets/frames/v2-deployment-replicaset.jpg" alt="Deployment, desired state'i &quot;2 wanted · 1 running&quot; olan bir ReplicaSet oluşturur; ReplicaSet eksik pod'u template'ten yaratır." loading="lazy"><figcaption>Deployment, desired state'i &quot;2 wanted · 1 running&quot; olan bir ReplicaSet oluşturur; ReplicaSet eksik pod'u template'ten yaratır.<span class="figsrc">Kaynak: Video 2 — Anton Putra, “Kubernetes Explained for Beginners”, 06:55</span></figcaption></figure>
+<figure><img src="../assets/diagrams/deployment-hiyerarsi.svg" alt="Deployment, ReplicaSet ve Pod hiyerarşisi; isimlendirme kuralı ve rolling update sırasında iki ReplicaSet" loading="lazy"><figcaption>Deployment, ReplicaSet ve Pod hiyerarşisi; isimlendirme kuralı ve rolling update sırasında iki ReplicaSet<span class="figsrc">Özel diyagram</span></figcaption></figure>
+<p>Deployment'ın altındaki her şey Kubernetes tarafından <strong>otomatik</strong> yönetilir. Pratikte bir ReplicaSet'i asla kendiniz oluşturmaz, silmez veya güncellemezsiniz; örneğin image'ı değiştirmek istiyorsanız bunu pod'da değil <strong>Deployment'ta</strong> yaparsınız. ReplicaSet'ler Kubernetes'in ilk günlerinden beri olan, Deployment'lardan <strong>çok daha eski</strong> bir kaynaktır; ama onları üretimde değiştirmek baş ağrısıydı. Deployment'lar ReplicaSet'lerin yapabildiği her şeyi yapar, üstüne <strong>sürüm kontrolü</strong> (rollout ve rollback) ekler.</p>
+<h2 id="imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak<a class="headerlink" href="#imperative-olarak-deployment-olusturmak" title="Permanent link">#</a></h2>
+<p><code>kubectl create</code> yardım listesinde <code>pod</code> yoktur; çünkü pratikte pod'ları doğrudan oluşturmazsınız:</p>
+<pre><code class="language-bash">kubectl create deployment nginx-depl --image=nginx    # Docker Hub'dan en son nginx image'ı
+kubectl get deployment
+# NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+# nginx-depl   0/1     1            0           4s
+kubectl get pod
+# NAME                          READY   STATUS              RESTARTS   AGE
+# nginx-depl-5c8bf76b5b-7xk2p   0/1     ContainerCreating   0          6s
+kubectl get replicaset          # kısaltması: rs
+# NAME                    DESIRED   CURRENT   READY   AGE
+# nginx-depl-5c8bf76b5b   1         1         1       30s
+</code></pre>
+<p>Bu en minimal Deployment yapılandırmasıdır: yalnızca ad ve image; geri kalanı varsayılanlardır. Pod adının yapısına dikkat edin:</p>
+<pre><code class="language-text">nginx-depl  -  5c8bf76b5b  -  7xk2p
+&lt;deployment&gt;   &lt;replicaset&gt;   &lt;pod'a özgü rastgele ek&gt;
+</code></pre>
+<p>Sondaki rastgele karakterler her pod'un benzersiz bir ada sahip olmasını sağlar; bir pod'un Deployment (veya benzeri) tarafından yaratıldığının <strong>kesin işaretidir</strong>. Aynı ReplicaSet'e ait pod'ların ortadaki değeri paylaştığını görerek hangi pod'u hangi ReplicaSet'in yarattığını bir bakışta anlarsınız.</p>
+<h2 id="olcekleme-ve-self-healing">Ölçekleme ve self-healing<a class="headerlink" href="#olcekleme-ve-self-healing" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">kubectl create deployment demo-deploy --image=nginx
+kubectl scale deployment demo-deploy --replicas=3     # 1'den 3'e
+kubectl get pods -w                                   # iki yeni pod &quot;savaşa katılır&quot;
+kubectl delete pods --all                             # hepsini sil!
+kubectl get pods                                      # Deployment hepsini yeniden yarattı
+kubectl scale deployment demo-deploy --replicas=1     # geri ölçekle
+</code></pre>
+<p>Deployment'ların en büyük iki avantajını şimdiden gördünüz:</p>
+<ol>
+<li><strong>Ölçekleme</strong>: pod sayısını artırıp azaltabilirsiniz.</li>
+<li><strong>Self-healing</strong>: pod'larınız ölmemesi gerekirken ölürse Deployment onları geri getirir. Kural her zaman aynıdır: <strong>ne fazla ne eksik</strong>, tam istenen sayı.</li>
+</ol>
+<p>Bir Deployment'ın pod'larından gerçekten kurtulmanın tek yolu <strong>Deployment'ı silmek</strong> ya da <strong>replika sayısını sıfıra indirmektir</strong>.</p>
+<h2 id="deployment-manifesti">Deployment manifesti<a class="headerlink" href="#deployment-manifesti" title="Permanent link">#</a></h2>
+<p>Bir Deployment manifesti ilk bakışta uzundur ama içinde bildiğiniz bir pod manifesti vardır. Pod manifestinden pod'un <strong>adı</strong> çıkarılır (pod'lar Deployment'ın adını alır); üstüne Deployment'a ait kısımlar eklenir.</p>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:                 # (1) Deployment'ın metadata'sı
+  name: nginx-deployment
+  labels:                 # Deployment'ın kendi label'ları (opsiyonel)
+    app: nginx
+spec:                     # (2) Deployment'ın spec'i
+  replicas: 3             # kaç pod
+  selector:
+    matchLabels:
+      app: nginx          # &quot;Bu label'ı taşıyan her pod bana aittir&quot;
+  template:               # pod blueprint'i: yapılandırma içinde yapılandırma
+    metadata:             # (3) Pod'un metadata'sı (ad yok!)
+      labels:
+        app: nginx        # ZORUNLU: selector ile eşleşmeli
+    spec:                 # (4) Pod'un spec'i
+      containers:
+      - name: nginx
+        image: nginx:1.16
+        ports:
+        - containerPort: 80
+</code></pre>
+<ul>
+<li>Manifestte <strong>iki <code>metadata</code></strong> ve <strong>iki <code>spec</code></strong> bölümü vardır; karıştırmayın. Üstteki Deployment'a, <code>template</code> altındaki pod'a aittir.</li>
+<li><code>template</code>, Deployment'ın oluşturacağı pod'ların şablonudur: hangi image, hangi port, container'ın adı…</li>
+<li><code>selector.matchLabels</code>, Deployment'ın hangi pod'ları sahipleneceğini belirler. Template'in pod'lara <code>app: nginx</code> label'ını koyması <strong>zorunludur</strong>; aksi hâlde pod'lar Deployment tarafından tanınmaz (ve API server böyle bir Deployment'ı reddeder).</li>
+</ul>
+<pre><code class="language-bash">kubectl apply -f nginx-deployment.yaml
+# deployment.apps/nginx-deployment created
+kubectl get pods -L app       # app sütunu: hepsi &quot;nginx&quot;
+</code></pre>
+<p><code>replicas</code> değerini manifestte <code>3</code>'ten <code>2</code>'ye değiştirip yeniden <code>kubectl apply</code> yaparsanız <code>deployment.apps/nginx-deployment configured</code> mesajını alır ve replika sayısının değiştiğini görürsünüz — tıpkı <code>kubectl scale</code> gibi.</p>
+<div class="admonition info">
+<p class="admonition-title">Yalnızca replika sayısı değişirse yeni ReplicaSet oluşmaz</p>
+<p>Yalnızca sayı değiştiğinde template değişmediği için <strong>yeni ReplicaSet oluşturulmaz</strong>: Deployment mevcut ReplicaSet'inin istenen sayısını artırır, ReplicaSet de eksik pod'u yaratır. Yeni bir ReplicaSet yalnızca <strong>pod template değiştiğinde</strong> oluşur.</p>
+</div>
+<h3 id="labeli-kaldirinca-ne-olur">Label'ı kaldırınca ne olur?<a class="headerlink" href="#labeli-kaldirinca-ne-olur" title="Permanent link">#</a></h3>
+<p>Deployment'ın pod'larından birinden <code>app</code> label'ını kaldıralım:</p>
+<pre><code class="language-bash">kubectl label pod nginx-deployment-7d64f4b574-fklxj app-
+kubectl get pods -L app
+</code></pre>
+<p>Deployment, label'ını kaybeden pod'u aramaya gitmez; <strong>o pod'un gittiğini varsayar</strong> ve yerine yepyeni bir pod oluşturur (label'sız pod sahipsiz olarak çalışmaya devam eder). Label'ı aynı pod'a geri koyarsanız artık bir pod fazladır; Deployment "ne fazla ne eksik" kuralı gereği fazlalığı siler (videodaki denemede orijinal pod korundu).</p>
+<h2 id="image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit<a class="headerlink" href="#image-guncellemek-kubectl-edit" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">kubectl edit deployment nginx-depl
+</code></pre>
+<p>Kubernetes'in otomatik ürettiği yapılandırma dosyası bir editörde açılır (komut satırında yalnızca iki seçenek verdik, gerisi varsayılan). <code>image</code> alanını bulun, sürümü sabitleyin (ör. <code>nginx:1.16</code>) ve kaydedin. Ardından:</p>
+<pre><code class="language-bash">kubectl get pod          # eski pod Terminating, yenisi birkaç saniye önce başladı
+kubectl get replicaset   # eski ReplicaSet'te 0 pod, yeni bir ReplicaSet oluştu
+</code></pre>
+<p>Deployment yapılandırmasını düzenlediniz; <strong>altındaki her şey otomatik güncellendi</strong>. Kubernetes'in sihri budur. Oluşturma, güncelleme, silme (CRUD) işlemleri <strong>Deployment seviyesinde</strong> yapılır, altındaki her şey otomatik olarak takip eder.</p>
+<h2 id="rolling-update-ve-rollback">Rolling update ve rollback<a class="headerlink" href="#rolling-update-ve-rollback" title="Permanent link">#</a></h2>
+<p>Çoğu nesnede çalışan bir kaynağa manifest değişikliği uygulamaya çalışırsanız sık sık hata alırsınız; ama <strong>Deployment'lar değişimi bekler, değişim için tasarlanmıştır</strong>.</p>
+<h3 id="rolling-update-nasil-calisir">Rolling update nasıl çalışır?<a class="headerlink" href="#rolling-update-nasil-calisir" title="Permanent link">#</a></h3>
+<p>Pod template'inde temel bir değişiklik yaptığınızda (ör. yeni image) Deployment mevcut ReplicaSet'i <strong>düzeltmez</strong>; <strong>ikinci, yeni bir ReplicaSet</strong> oluşturur. Varsayılan strateji olan <strong>RollingUpdate</strong> ile:</p>
+<ol>
+<li>Bir pod <strong>ileri atılır (surge)</strong>: 3 yerine 4 pod olur.</li>
+<li>Eski pod'lardan biri silinir.</li>
+<li>Yeni bir pod eklenir, eski bir pod silinir… ve bu böyle devam eder.</li>
+</ol>
+<p>Hiçbir anda istenen sayının (3) altına düşülmez; değişiklik <strong>kesintisiz</strong> yapılır. Bu sürece <strong>rollout</strong> denir. Kısa bir süre iki sürüm arasında bölünmüş olabilirsiniz; basit değişiklikler için Deployment'lar tam da bunun için tasarlanmıştır.</p>
+<figure><img src="../assets/frames/v3-rolling-update.jpg" alt="Rolling update, 1. aşama: Deployment yeni bir ReplicaSet (ReplicaSet02) oluşturur ve ilk yeni pod'u başlatır; eski ReplicaSet'in pod'ları adım adım azaltılır." loading="lazy"><figcaption>Rolling update, 1. aşama: Deployment yeni bir ReplicaSet (ReplicaSet02) oluşturur ve ilk yeni pod'u başlatır; eski ReplicaSet'in pod'ları adım adım azaltılır.<span class="figsrc">Kaynak: Video 3 — Alta3 Research, “Kubernetes Zero to Hero”, 1:51:30</span></figcaption></figure>
+<pre class="mermaid">sequenceDiagram
+    participant D as Deployment
+    participant O as ReplicaSet v1 (eski)
+    participant N as ReplicaSet v2 (yeni)
+    Note over O: 3 pod çalışıyor
+    D-&gt;&gt;N: oluştur (yeni template)
+    D-&gt;&gt;N: scale 0 → 1 (surge: toplam 4)
+    D-&gt;&gt;O: scale 3 → 2
+    D-&gt;&gt;N: scale 1 → 2
+    D-&gt;&gt;O: scale 2 → 1
+    D-&gt;&gt;N: scale 2 → 3
+    D-&gt;&gt;O: scale 1 → 0
+    Note over N: 3 yeni pod — hiçbir anda 3'ün altına düşülmedi
+</pre>
+<h3 id="demo-10-poda-ikinci-container-eklemek">Demo: 10 pod'a ikinci container eklemek<a class="headerlink" href="#demo-10-poda-ikinci-container-eklemek" title="Permanent link">#</a></h3>
+<pre><code class="language-bash">kubectl apply -f demo-deploy.yaml     # replicas: 10, tek container (nginx)
+kubectl get rs                        # ilk ve tek ReplicaSet
+</code></pre>
+<p>Şimdi template'e ikinci bir container ekleyelim (ör. <code>redis</code>). <strong>Çalışan pod'lara yeni container eklenemez</strong>, bu yüzden yeni pod'lar gerekir:</p>
+<pre><code class="language-yaml">    spec:
+      containers:
+      - name: nginx
+        image: nginx
+      - name: redis
+        image: redis
+</code></pre>
+<pre><code class="language-bash">kubectl apply -f demo-deploy.yaml
+kubectl get rs -w     # yeni ReplicaSet'in pod sayısı artarken eskisininki azalır
+</code></pre>
+<p>Sonunda 10 pod'un tamamı yeniden oluşturulur ve hepsinde iki container (<code>READY 2/2</code>) bulunur.</p>
+<h3 id="revizyon-gecmisi-ve-geri-alma">Revizyon geçmişi ve geri alma<a class="headerlink" href="#revizyon-gecmisi-ve-geri-alma" title="Permanent link">#</a></h3>
+<pre><code class="language-bash">kubectl rollout history deployment demo-deploy   # kaç revizyondan geçti
+kubectl rollout undo deployment demo-deploy      # bir önceki revizyona dön
+kubectl rollout status deployment demo-deploy    # rollout'un ilerleyişini izle
+</code></pre>
+<p>Geri alma mümkündür, çünkü Deployment'ın tek yapması gereken eski ReplicaSet'i yeniden kullanmaktır: süreç tersine işler; yeni ReplicaSet'ten pod'lar teker teker silinirken eskisine eklenir ve sonunda eski ReplicaSet'te 10, yenisinde 0 pod kalır.</p>
+<h2 id="recreate-stratejisi">Recreate stratejisi<a class="headerlink" href="#recreate-stratejisi" title="Permanent link">#</a></h2>
+<p>RollingUpdate her zaman uygun değildir. Örneğin tek replikalı bir MongoDB'yi, her seferinde <strong>aynı PersistentVolumeClaim</strong>'i bağlayan bir Deployment ile çalıştırıyorsanız, eski pod durmadan yenisinin başlaması <strong>iki MongoDB pod'unun aynı veri dosyalarını paylaşması</strong> demektir — bu asla olmamalıdır. Bu durumda <strong>Recreate</strong> stratejisi kullanılır: güncellemede <strong>eski pod durur, sonra yenisi başlar</strong>.</p>
+<pre><code class="language-yaml">spec:
+  replicas: 1
+  strategy:
+    type: Recreate      # varsayılan: RollingUpdate
+</code></pre>
+<p>Bedeli: veritabanı kısa bir süre <strong>erişilemez</strong> olur.</p>
+<h2 id="deploymenti-silmek">Deployment'ı silmek<a class="headerlink" href="#deploymenti-silmek" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">kubectl delete deployment mongo-depl
+kubectl get pod          # pod Terminating
+kubectl get replicaset   # ReplicaSet de gitti
+</code></pre>
+<p>Deployment silindiğinde altındaki ReplicaSet'ler ve pod'lar da otomatik olarak silinir.</p><nav class="pager"><a class="prev" href="06-labels-selectors.html"><small>← Önceki bölüm</small>Labels ve Selectors</a><a class="next" href="08-namespace.html"><small>Sonraki bölüm →</small>Namespace</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

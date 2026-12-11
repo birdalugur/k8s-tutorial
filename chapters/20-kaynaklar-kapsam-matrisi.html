@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaynak Videolar ve Kapsam Matrisi — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Ek</span><h1 id="kaynak-videolar-ve-kapsam-matrisi">Kaynak Videolar ve Kapsam Matrisi<a class="headerlink" href="#kaynak-videolar-ve-kapsam-matrisi" title="Permanent link">#</a></h1>
+<p>Bu ek, rehberin hangi kaynaklardan derlendiğini ve <strong>her videonun her bölümünün</strong> rehberde nerede işlendiğini gösterir. Böylece hiçbir konunun atlanmadığını ve tekrarlanan konuların tek bir yerde birleştirildiğini doğrulayabilirsiniz.</p>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#kaynak-videolar">Kaynak videolar</a></li><li><a href="#birlestirme-ilkesi">Birleştirme ilkesi</a></li><li><a href="#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a></li><li><a href="#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a></li><li><a href="#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a></li><li><a href="#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a></li><li><a href="#konu-video-matrisi">Konu × Video matrisi</a></li><li><a href="#gorsellerin-listesi">Görsellerin listesi</a></li></ul></div>
+
+<h2 id="kaynak-videolar">Kaynak videolar<a class="headerlink" href="#kaynak-videolar" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Video</th>
+<th>Kanal</th>
+<th>Süre</th>
+<th>Yaklaşım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://www.youtube.com/watch?v=Xv9dnKHO8tg">Kubernetes Simply Explained</a></td>
+<td>TechWorld with Nana</td>
+<td>4:13</td>
+<td>Önce problemler, sonra bileşenler; desired state ve reconciliation</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://www.youtube.com/watch?v=o2zAj8WRNIY">Kubernetes Explained for Beginners</a></td>
+<td>Anton Putra</td>
+<td>24:46</td>
+<td>Bir isteğin ve bir kaydın ("Sam") yolculuğunu animasyonlarla izleyen uçtan uca hikâye</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://www.youtube.com/watch?v=MTHGoGUFpvE">Kubernetes Zero to Hero: The Complete Beginner's Guide (2025 Edition)</a></td>
+<td>Alta3 Research</td>
+<td>2:50:07</td>
+<td>CKA/CKAD odaklı, bol canlı demo</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://www.youtube.com/watch?v=X48VuDVv0do">Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]</a></td>
+<td>TechWorld with Nana</td>
+<td>3:36:55</td>
+<td>Kapsamlı kurs: bileşenler, demo proje, Ingress, Helm, volume, StatefulSet, Service</td>
+</tr>
+</tbody>
+</table>
+<p>Tüm videolar baştan sona incelendi (yalnızca belirli zaman damgalarından değil). Ekran görüntüleri eğitim amacıyla ve kaynak gösterilerek kullanılmıştır; tüm hakları ilgili içerik üreticilerine aittir.</p>
+<h2 id="birlestirme-ilkesi">Birleştirme ilkesi<a class="headerlink" href="#birlestirme-ilkesi" title="Permanent link">#</a></h2>
+<p>Bir konu birden fazla videoda işlendiğinde <strong>küme birleşimi (set union)</strong> uygulandı:</p>
+<ol>
+<li>En açık ve en eksiksiz anlatım <strong>ana omurga</strong> olarak seçildi.</li>
+<li>Diğer videolarda olup omurgada olmayan her bilgi, demo ve uyarı <strong>eklendi</strong>.</li>
+<li>Aynı bilgi birden fazla yerde <strong>tekrar edilmedi</strong>; ilgili bölüme bağlantı verildi.</li>
+<li>Teknik terimler İngilizce bırakıldı (pod, node, Deployment, Service…).</li>
+</ol>
+<h2 id="video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)<a class="headerlink" href="#video-1-kubernetes-simply-explained-nana" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Video bölümü</th>
+<th>Rehberdeki yeri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container'ın tanımı</td>
+<td><a href="01-kubernetes-nedir.html">1 · Container'lara kısa bir tekrar</a></td>
+</tr>
+<tr>
+<td>Problem 1: gece 3'te çöken container (self-healing)</td>
+<td><a href="01-kubernetes-nedir.html">1 · Problemler</a>, <a href="07-deployment-replicaset.html">7 · Self-healing</a></td>
+</tr>
+<tr>
+<td>Problem 2: trafik artışı, 10 kopya, gece ölçek küçültme</td>
+<td><a href="01-kubernetes-nedir.html">1 · Problemler</a>, <a href="07-deployment-replicaset.html">7 · Ölçekleme</a></td>
+</tr>
+<tr>
+<td>Problem 3: sunucu grubu, yerleştirme kararı</td>
+<td><a href="01-kubernetes-nedir.html">1 · Problemler</a>, <a href="02-mimari.html">2 · Scheduler</a></td>
+</tr>
+<tr>
+<td>Pod, node, control plane</td>
+<td><a href="02-mimari.html">2 · Cluster, node ve pod</a></td>
+</tr>
+<tr>
+<td>Desired state</td>
+<td><a href="01-kubernetes-nedir.html">1 · Desired state ve reconciliation</a></td>
+</tr>
+<tr>
+<td>Reconciliation döngüsü (9→10, 12→10)</td>
+<td><a href="01-kubernetes-nedir.html">1 · Desired state ve reconciliation</a></td>
+</tr>
+<tr>
+<td>"Her şey Kubernetes'e ne istediğinizi söylemenin yolu"</td>
+<td><a href="01-kubernetes-nedir.html">1</a>, <a href="19-ozet-ve-cheatsheet.html">19 · Özet</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)<a class="headerlink" href="#video-2-kubernetes-explained-for-beginners-anton-putra" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Video bölümü</th>
+<th>Zaman</th>
+<th>Rehberdeki yeri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The application problem</td>
+<td>0:00</td>
+<td><a href="01-kubernetes-nedir.html">1 · Problemler</a></td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>0:56</td>
+<td><a href="01-kubernetes-nedir.html">1 · Container'lar</a></td>
+</tr>
+<tr>
+<td>Why Kubernetes</td>
+<td>1:33</td>
+<td><a href="01-kubernetes-nedir.html">1 · Tanım ve sundukları</a></td>
+</tr>
+<tr>
+<td>Control plane</td>
+<td>2:58</td>
+<td><a href="02-mimari.html">2 · Control plane, pod'un doğuşu</a></td>
+</tr>
+<tr>
+<td>Kubelet and networking</td>
+<td>4:26</td>
+<td><a href="02-mimari.html">2 · kubelet, cluster ağı</a></td>
+</tr>
+<tr>
+<td>Pods</td>
+<td>5:24</td>
+<td><a href="05-pod-ve-kubectl.html">5 · Pod nedir?</a></td>
+</tr>
+<tr>
+<td>Deployments and ReplicaSets</td>
+<td>6:06</td>
+<td><a href="07-deployment-replicaset.html">7 · Katmanlar</a></td>
+</tr>
+<tr>
+<td>Services</td>
+<td>7:42</td>
+<td><a href="14-service.html">14 · Service nedir?</a></td>
+</tr>
+<tr>
+<td>ConfigMaps and Secrets</td>
+<td>9:17</td>
+<td><a href="11-configmap-secret.html">11</a></td>
+</tr>
+<tr>
+<td>Volumes</td>
+<td>10:44</td>
+<td><a href="12-volume-kalici-depolama.html">12 · PVC</a></td>
+</tr>
+<tr>
+<td>StatefulSets</td>
+<td>11:40</td>
+<td><a href="13-statefulset.html">13 · Depolama ve kalıcılık</a></td>
+</tr>
+<tr>
+<td>Ways in (NodePort, LoadBalancer, Ingress, Gateway API)</td>
+<td>12:56</td>
+<td><a href="14-service.html">14 · Service türleri</a>, <a href="15-ingress.html">15 · Ingress API ve Gateway API</a></td>
+</tr>
+<tr>
+<td>Namespaces</td>
+<td>14:21</td>
+<td><a href="08-namespace.html">8</a>, <a href="18-uygulamali-proje.html">18 · Bölüm B</a></td>
+</tr>
+<tr>
+<td>Readiness</td>
+<td>15:18</td>
+<td><a href="10-probes.html">10 · Gerçekçi bir readiness örneği</a></td>
+</tr>
+<tr>
+<td>YAML basics</td>
+<td>16:08</td>
+<td><a href="04-yaml-ve-manifest.html">4 · YAML temelleri</a></td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>16:58</td>
+<td><a href="06-labels-selectors.html">6 · Selector'ler nesneleri nasıl bağlar?</a></td>
+</tr>
+<tr>
+<td>Settings in YAML</td>
+<td>18:36</td>
+<td><a href="11-configmap-secret.html">11 · envFrom</a>, <a href="18-uygulamali-proje.html">18 · Beş dosya, yedi nesne</a></td>
+</tr>
+<tr>
+<td>Spec and status</td>
+<td>19:57</td>
+<td><a href="04-yaml-ve-manifest.html">4 · spec ve status</a></td>
+</tr>
+<tr>
+<td>Apply</td>
+<td>20:39</td>
+<td><a href="18-uygulamali-proje.html">18 · Uygulamak ve durumu izlemek</a></td>
+</tr>
+<tr>
+<td>Scale and replace</td>
+<td>21:29</td>
+<td><a href="18-uygulamali-proje.html">18 · Test 1 ve Test 2</a></td>
+</tr>
+<tr>
+<td>Database recovery</td>
+<td>22:31</td>
+<td><a href="18-uygulamali-proje.html">18 · Test 3</a></td>
+</tr>
+<tr>
+<td>Connect the pieces</td>
+<td>23:45</td>
+<td><a href="18-uygulamali-proje.html">18 · Yedekler eskisinin yerini nasıl aldı?</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)<a class="headerlink" href="#video-3-kubernetes-zero-to-hero-alta3-research" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Video bölümü</th>
+<th>Zaman</th>
+<th>Rehberdeki yeri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giriş, K8s Architecture &amp; Purpose</td>
+<td>0:00–21:02</td>
+<td><a href="01-kubernetes-nedir.html">1</a>, <a href="02-mimari.html">2 · Mimari</a>, <a href="03-kurulum-minikube-kubectl.html">3 · Kurulum</a></td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>21:02</td>
+<td><a href="04-yaml-ve-manifest.html">4 · YAML temelleri</a></td>
+</tr>
+<tr>
+<td>Manifests</td>
+<td>24:52</td>
+<td><a href="04-yaml-ve-manifest.html">4 · Manifest iskeleti, IaC, imperative/declarative</a></td>
+</tr>
+<tr>
+<td>Making Pods</td>
+<td>28:55</td>
+<td><a href="05-pod-ve-kubectl.html">5 · İlk pod</a></td>
+</tr>
+<tr>
+<td>Namespaces</td>
+<td>34:00</td>
+<td><a href="08-namespace.html">8</a></td>
+</tr>
+<tr>
+<td>API Versioning</td>
+<td>38:58</td>
+<td><a href="04-yaml-ve-manifest.html">4 · API sürümleri ve deprecation</a></td>
+</tr>
+<tr>
+<td>Resource Monitoring</td>
+<td>41:43</td>
+<td><a href="09-kaynak-yonetimi.html">9 · metrics-server ve kubectl top</a></td>
+</tr>
+<tr>
+<td>Requests &amp; Limits (ResourceQuota)</td>
+<td>44:56</td>
+<td><a href="09-kaynak-yonetimi.html">9 · Requests/limits, ResourceQuota</a></td>
+</tr>
+<tr>
+<td>Probes</td>
+<td>51:01</td>
+<td><a href="10-probes.html">10</a></td>
+</tr>
+<tr>
+<td>kubectl exec &amp; cp</td>
+<td>58:20</td>
+<td><a href="05-pod-ve-kubectl.html">5 · port-forward, exec, cp, "boşuna egzersiz"</a></td>
+</tr>
+<tr>
+<td>ConfigMaps</td>
+<td>1:05:34</td>
+<td><a href="11-configmap-secret.html">11 · ConfigMap oluşturmak</a></td>
+</tr>
+<tr>
+<td>Volume Mounting (subPath)</td>
+<td>1:09:49</td>
+<td><a href="11-configmap-secret.html">11 · ConfigMap'i volume olarak bağlamak</a></td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>1:18:05</td>
+<td><a href="11-configmap-secret.html">11 · Secret</a></td>
+</tr>
+<tr>
+<td>Viewing Logs</td>
+<td>1:21:16</td>
+<td><a href="05-pod-ve-kubectl.html">5 · Loglar</a></td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>1:28:11</td>
+<td><a href="06-labels-selectors.html">6</a></td>
+</tr>
+<tr>
+<td>Deployments (rolling update, rollback)</td>
+<td>1:36:01</td>
+<td><a href="07-deployment-replicaset.html">7</a></td>
+</tr>
+<tr>
+<td>Storage (StorageClass, PV, PVC, hostPath demo)</td>
+<td>1:52:34</td>
+<td><a href="12-volume-kalici-depolama.html">12</a></td>
+</tr>
+<tr>
+<td>Service Basics (expose, endpoints, busybox)</td>
+<td>2:08:12</td>
+<td><a href="14-service.html">14 · Uygulamalı: kubectl expose</a></td>
+</tr>
+<tr>
+<td>Network Policies</td>
+<td>2:15:08</td>
+<td><a href="16-network-policy.html">16</a></td>
+</tr>
+<tr>
+<td>Service Port vs. TargetPort</td>
+<td>2:26:29</td>
+<td><a href="14-service.html">14 · port ve targetPort</a></td>
+</tr>
+<tr>
+<td>ClusterIP Services (kube-proxy, round robin)</td>
+<td>2:29:19</td>
+<td><a href="14-service.html">14 · kube-proxy</a></td>
+</tr>
+<tr>
+<td>NodePort Services</td>
+<td>2:36:48</td>
+<td><a href="14-service.html">14 · NodePort</a></td>
+</tr>
+<tr>
+<td>LoadBalancer Services</td>
+<td>2:39:15</td>
+<td><a href="14-service.html">14 · LoadBalancer</a></td>
+</tr>
+<tr>
+<td>NodePort Service Demonstration</td>
+<td>2:41:00</td>
+<td><a href="14-service.html">14 · NodePort demo</a></td>
+</tr>
+<tr>
+<td>Continued Training (kapanış)</td>
+<td>2:45:14</td>
+<td>— (tanıtım; teknik içerik yok)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)<a class="headerlink" href="#video-4-kubernetes-tutorial-for-beginners-nana" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Video bölümü</th>
+<th>Zaman</th>
+<th>Rehberdeki yeri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course Overview</td>
+<td>0:00</td>
+<td><a href="../index.html">Giriş</a></td>
+</tr>
+<tr>
+<td>What is K8s</td>
+<td>2:18</td>
+<td><a href="01-kubernetes-nedir.html">1 · Tanım, HA/ölçeklenebilirlik/DR</a></td>
+</tr>
+<tr>
+<td>Main K8s Components</td>
+<td>5:20</td>
+<td>Her bileşen kendi bölümünde: <a href="05-pod-ve-kubectl.html">5 Pod</a>, <a href="14-service.html">14 Service</a>, <a href="15-ingress.html">15 Ingress</a>, <a href="11-configmap-secret.html">11 ConfigMap/Secret</a>, <a href="12-volume-kalici-depolama.html">12 Volume</a>, <a href="07-deployment-replicaset.html">7 Deployment</a>, <a href="13-statefulset.html">13 StatefulSet</a></td>
+</tr>
+<tr>
+<td>K8s Architecture</td>
+<td>22:29</td>
+<td><a href="02-mimari.html">2 · Worker ve control plane bileşenleri, üretim kurulumu</a></td>
+</tr>
+<tr>
+<td>Minikube and kubectl – Local Setup</td>
+<td>34:47</td>
+<td><a href="03-kurulum-minikube-kubectl.html">3</a></td>
+</tr>
+<tr>
+<td>Main Kubectl Commands</td>
+<td>44:52</td>
+<td><a href="05-pod-ve-kubectl.html">5</a>, <a href="07-deployment-replicaset.html">7 · Imperative Deployment, edit, delete</a></td>
+</tr>
+<tr>
+<td>K8s YAML Configuration File (3 parça, status, etcd)</td>
+<td>1:02:03</td>
+<td><a href="04-yaml-ve-manifest.html">4</a>, <a href="06-labels-selectors.html">6</a>, <a href="07-deployment-replicaset.html">7 · Deployment manifesti</a></td>
+</tr>
+<tr>
+<td>Demo Project: MongoDB and MongoExpress</td>
+<td>1:16:16</td>
+<td><a href="18-uygulamali-proje.html">18 · Bölüm A</a></td>
+</tr>
+<tr>
+<td>Organizing your components with Namespaces</td>
+<td>1:46:16</td>
+<td><a href="08-namespace.html">8</a></td>
+</tr>
+<tr>
+<td>K8s Ingress explained</td>
+<td>2:01:52</td>
+<td><a href="15-ingress.html">15</a></td>
+</tr>
+<tr>
+<td>Helm – Package Manager</td>
+<td>2:24:17</td>
+<td><a href="17-helm.html">17</a></td>
+</tr>
+<tr>
+<td>Persisting Data in K8s with Volumes</td>
+<td>2:38:07</td>
+<td><a href="12-volume-kalici-depolama.html">12</a></td>
+</tr>
+<tr>
+<td>Deploying Stateful Apps with StatefulSet</td>
+<td>2:58:38</td>
+<td><a href="13-statefulset.html">13</a></td>
+</tr>
+<tr>
+<td>K8s Services explained</td>
+<td>3:13:43</td>
+<td><a href="14-service.html">14 · ClusterIP, multi-port, headless, NodePort, LoadBalancer</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="konu-video-matrisi">Konu × Video matrisi<a class="headerlink" href="#konu-video-matrisi" title="Permanent link">#</a></h2>
+<p>Hangi konunun hangi videolarda işlendiği (● ana kaynak, ○ ek bilgi alınan kaynak):</p>
+<table>
+<thead>
+<tr>
+<th>Rehber bölümü</th>
+<th style="text-align: center;">V1</th>
+<th style="text-align: center;">V2</th>
+<th style="text-align: center;">V3</th>
+<th style="text-align: center;">V4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Kubernetes nedir?</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>2 · Mimari</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>3 · Kurulum: minikube ve kubectl</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>4 · YAML ve manifest</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>5 · Pod ve kubectl</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>6 · Labels ve selectors</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>7 · Deployment ve ReplicaSet</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>8 · Namespace</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>9 · Kaynak yönetimi</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>10 · Probes</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>11 · ConfigMap ve Secret</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">○</td>
+</tr>
+<tr>
+<td>12 · Volume ve kalıcı depolama</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>13 · StatefulSet</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>14 · Service</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>15 · Ingress</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>16 · NetworkPolicy</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>17 · Helm</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr>
+<td>18 · Uygulamalı proje</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gorsellerin-listesi">Görsellerin listesi<a class="headerlink" href="#gorsellerin-listesi" title="Permanent link">#</a></h2>
+<p>Videolardan alınan tüm ekran görüntüleri <code>assets/frames/</code> klasöründedir; adlandırma <code>v&lt;video-no&gt;-&lt;konu&gt;.jpg</code> biçimindedir ve her birinin altında kaynak video ile zaman damgası belirtilmiştir. Kendi hazırladığımız diyagramlar <code>assets/diagrams/</code> klasöründe SVG olarak bulunur; sayfalardaki akış şemaları ise Mermaid ile çizilmiştir.</p><nav class="pager"><a class="prev" href="19-ozet-ve-cheatsheet.html"><small>← Önceki bölüm</small>Özet ve kubectl Cheat Sheet</a><span></span></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

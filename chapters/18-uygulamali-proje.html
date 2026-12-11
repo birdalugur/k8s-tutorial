@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uygulamalı Proje: Web Uygulaması + MongoDB — Kubernetes Türkçe Rehber</title>
+<meta name="description" content="Dört kapsamlı videodan derlenmiş, tekrarsız ve Türkçe Kubernetes rehberi.">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('k8s-tr-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link id="hljs-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../"><div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn" id="side-toggle" title="Menüyü aç/kapat" aria-label="Menü">☰</button>
+  <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt=""><span>Kubernetes Türkçe Rehber<small>Sıfırdan uygulamalı Kubernetes</small></span></a>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Tüm bölümlerde ara… (ör. readiness, PVC, NodePort)" autocomplete="off" aria-label="Ara"><span class="kbd">/</span><div id="results"></div></div>
+  <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema">🌙</button>
+  <a class="icon-btn" href="https://github.com/" id="gh-link" title="GitHub" aria-label="GitHub" style="display:none">⌂</a>
+</header><aside class="sidebar"><nav><div class="nav-ch"><div class="nav-row"><span style="width:26px"></span><a href="../index.html">🏠 Başlangıç</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/01-kubernetes-nedir.html">01. Kubernetes Nedir ve Neden Var?</a></div><div class="nav-sub"><a href="../chapters/01-kubernetes-nedir.html#containerlara-kisa-bir-tekrar">Container&#x27;lara kısa bir tekrar</a><a href="../chapters/01-kubernetes-nedir.html#kubernetessiz-dunyada-problemler">Kubernetes&#x27;siz dünyada problemler</a><a href="../chapters/01-kubernetes-nedir.html#kubernetesin-tanimi-ve-sunduklari">Kubernetes&#x27;in tanımı ve sundukları</a><a href="../chapters/01-kubernetes-nedir.html#desired-state-ve-reconciliation-kubernetesin-kalbi">Desired state ve reconciliation: Kubernetes&#x27;in kalbi</a><a href="../chapters/01-kubernetes-nedir.html#kubernetes-ne-zaman-deger-ne-zaman-degmez">Kubernetes ne zaman değer, ne zaman değmez?</a><a href="../chapters/01-kubernetes-nedir.html#bu-rehberin-yol-haritasi">Bu rehberin yol haritası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/02-mimari.html">02. Kubernetes Mimarisi</a></div><div class="nav-sub"><a href="../chapters/02-mimari.html#cluster-node-ve-pod">Cluster, node ve pod</a><a href="../chapters/02-mimari.html#worker-node-bilesenleri">Worker node bileşenleri</a><a href="../chapters/02-mimari.html#control-plane-bilesenleri">Control plane bileşenleri</a><a href="../chapters/02-mimari.html#bir-podun-dogusu-istek-yasam-dongusu">Bir pod&#x27;un doğuşu: istek yaşam döngüsü</a><a href="../chapters/02-mimari.html#cluster-agi-dns-ve-trafik-yolu">Cluster ağı, DNS ve trafik yolu</a><a href="../chapters/02-mimari.html#uretim-ortaminda-cluster-kurulumu">Üretim ortamında cluster kurulumu</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/03-kurulum-minikube-kubectl.html">03. Yerel Kurulum: minikube ve kubectl</a></div><div class="nav-sub"><a href="../chapters/03-kurulum-minikube-kubectl.html#uretim-clusteri-ile-yerel-cluster-farki">Üretim cluster&#x27;ı ile yerel cluster farkı</a><a href="../chapters/03-kurulum-minikube-kubectl.html#minikube-nedir">minikube nedir?</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kubectl-ile-minikubeun-iliskisi">kubectl ile minikube&#x27;ün ilişkisi</a><a href="../chapters/03-kurulum-minikube-kubectl.html#kurulum-macos-ornegi">Kurulum (macOS örneği)</a><a href="../chapters/03-kurulum-minikube-kubectl.html#clusteri-baslatmak">Cluster&#x27;ı başlatmak</a><a href="../chapters/03-kurulum-minikube-kubectl.html#faydali-minikube-komutlari">Faydalı minikube komutları</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/04-yaml-ve-manifest.html">04. YAML ve Manifest Anatomisi</a></div><div class="nav-sub"><a href="../chapters/04-yaml-ve-manifest.html#yaml-temelleri">YAML temelleri</a><a href="../chapters/04-yaml-ve-manifest.html#her-manifestin-iskeleti">Her manifestin iskeleti</a><a href="../chapters/04-yaml-ve-manifest.html#spec-ve-status-istenen-ve-gercek">spec ve status: istenen ve gerçek</a><a href="../chapters/04-yaml-ve-manifest.html#manifestleri-nerede-saklamali">Manifestleri nerede saklamalı?</a><a href="../chapters/04-yaml-ve-manifest.html#imperative-ve-declarative-yonetim">Imperative ve declarative yönetim</a><a href="../chapters/04-yaml-ve-manifest.html#api-surumleri-ve-deprecation">API sürümleri ve deprecation</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/05-pod-ve-kubectl.html">05. Pod ve Temel kubectl Komutları</a></div><div class="nav-sub"><a href="../chapters/05-pod-ve-kubectl.html#pod-nedir">Pod nedir?</a><a href="../chapters/05-pod-ve-kubectl.html#ilk-pod-olusturmak-listelemek-incelemek-silmek">İlk pod: oluşturmak, listelemek, incelemek, silmek</a><a href="../chapters/05-pod-ve-kubectl.html#hizli-pod-kubectl-run">Hızlı pod: kubectl run</a><a href="../chapters/05-pod-ve-kubectl.html#poda-erismek-ve-icine-girmek">Pod&#x27;a erişmek ve içine girmek</a><a href="../chapters/05-pod-ve-kubectl.html#loglar-kubectl-logs">Loglar: kubectl logs</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/06-labels-selectors.html">06. Labels ve Selectors</a></div><div class="nav-sub"><a href="../chapters/06-labels-selectors.html#label-nedir-kulak-kupesi-benzetmesi">Label nedir? Kulak küpesi benzetmesi</a><a href="../chapters/06-labels-selectors.html#labellari-tanimlamak">Label&#x27;ları tanımlamak</a><a href="../chapters/06-labels-selectors.html#komut-satirindan-label-yonetimi">Komut satırından label yönetimi</a><a href="../chapters/06-labels-selectors.html#selectorler-nesneleri-nasil-birbirine-baglar">Selector&#x27;ler nesneleri nasıl birbirine bağlar?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/07-deployment-replicaset.html">07. Deployment ve ReplicaSet</a></div><div class="nav-sub"><a href="../chapters/07-deployment-replicaset.html#neden-ciplak-pod-yetmez">Neden çıplak pod yetmez?</a><a href="../chapters/07-deployment-replicaset.html#katmanlar-deployment-replicaset-pod-container">Katmanlar: Deployment → ReplicaSet → Pod → Container</a><a href="../chapters/07-deployment-replicaset.html#imperative-olarak-deployment-olusturmak">Imperative olarak Deployment oluşturmak</a><a href="../chapters/07-deployment-replicaset.html#olcekleme-ve-self-healing">Ölçekleme ve self-healing</a><a href="../chapters/07-deployment-replicaset.html#deployment-manifesti">Deployment manifesti</a><a href="../chapters/07-deployment-replicaset.html#image-guncellemek-kubectl-edit">Image güncellemek: kubectl edit</a><a href="../chapters/07-deployment-replicaset.html#rolling-update-ve-rollback">Rolling update ve rollback</a><a href="../chapters/07-deployment-replicaset.html#recreate-stratejisi">Recreate stratejisi</a><a href="../chapters/07-deployment-replicaset.html#deploymenti-silmek">Deployment&#x27;ı silmek</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/08-namespace.html">08. Namespace</a></div><div class="nav-sub"><a href="../chapters/08-namespace.html#varsayilan-namespaceler">Varsayılan namespace&#x27;ler</a><a href="../chapters/08-namespace.html#namespace-olusturmak">Namespace oluşturmak</a><a href="../chapters/08-namespace.html#neden-namespace-kullanmali-kullanim-senaryolari">Neden namespace kullanmalı? Kullanım senaryoları</a><a href="../chapters/08-namespace.html#namespacelerin-ozellikleri">Namespace&#x27;lerin özellikleri</a><a href="../chapters/08-namespace.html#bir-namespace-icinde-bilesen-olusturmak">Bir namespace içinde bileşen oluşturmak</a><a href="../chapters/08-namespace.html#aktif-namespacei-degistirmek-kubens">Aktif namespace&#x27;i değiştirmek: kubens</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/09-kaynak-yonetimi.html">09. Kaynak Yönetimi</a></div><div class="nav-sub"><a href="../chapters/09-kaynak-yonetimi.html#kaynak-izleme-metrics-server-ve-kubectl-top">Kaynak izleme: metrics-server ve kubectl top</a><a href="../chapters/09-kaynak-yonetimi.html#requests-ve-limits">Requests ve limits</a><a href="../chapters/09-kaynak-yonetimi.html#resourcequota-namespace-bazinda-sinir">ResourceQuota: namespace bazında sınır</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/10-probes.html">10. Probe&#x27;lar: Liveness ve Readiness</a></div><div class="nav-sub"><a href="../chapters/10-probes.html#running-ile-ready-ayni-sey-degildir">Running ile Ready aynı şey değildir</a><a href="../chapters/10-probes.html#probe-nasil-calisir">Probe nasıl çalışır?</a><a href="../chapters/10-probes.html#probe-manifesti-ve-parametreleri">Probe manifesti ve parametreleri</a><a href="../chapters/10-probes.html#gercekci-bir-readiness-ornegi">Gerçekçi bir readiness örneği</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/11-configmap-secret.html">11. ConfigMap ve Secret</a></div><div class="nav-sub"><a href="../chapters/11-configmap-secret.html#yapilandirma-neden-imagein-disinda-olmali">Yapılandırma neden image&#x27;ın dışında olmalı?</a><a href="../chapters/11-configmap-secret.html#configmap">ConfigMap</a><a href="../chapters/11-configmap-secret.html#configmapi-ortam-degiskeni-olarak-kullanmak">ConfigMap&#x27;i ortam değişkeni olarak kullanmak</a><a href="../chapters/11-configmap-secret.html#configmapi-volume-olarak-baglamak">ConfigMap&#x27;i volume olarak bağlamak</a><a href="../chapters/11-configmap-secret.html#secret">Secret</a><a href="../chapters/11-configmap-secret.html#iki-kural-namespace-ve-olusturma-sirasi">İki kural: namespace ve oluşturma sırası</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/12-volume-kalici-depolama.html">12. Volume ve Kalıcı Depolama</a></div><div class="nav-sub"><a href="../chapters/12-volume-kalici-depolama.html#container-dosya-sistemi-neden-yetmez">Container dosya sistemi neden yetmez?</a><a href="../chapters/12-volume-kalici-depolama.html#kalici-depolamanin-gereksinimleri">Kalıcı depolamanın gereksinimleri</a><a href="../chapters/12-volume-kalici-depolama.html#volume-kavrami">Volume kavramı</a><a href="../chapters/12-volume-kalici-depolama.html#uc-bilesen-pv-pvc-ve-storageclass">Üç bileşen: PV, PVC ve StorageClass</a><a href="../chapters/12-volume-kalici-depolama.html#ozel-volume-turleri-configmap-ve-secret">Özel volume türleri: ConfigMap ve Secret</a><a href="../chapters/12-volume-kalici-depolama.html#bir-podda-birden-cok-volume">Bir pod&#x27;da birden çok volume</a><a href="../chapters/12-volume-kalici-depolama.html#uygulamali-demo-hostpath-ile-kaliciligi-kanitlamak">Uygulamalı demo: hostPath ile kalıcılığı kanıtlamak</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/13-statefulset.html">13. StatefulSet</a></div><div class="nav-sub"><a href="../chapters/13-statefulset.html#stateful-ve-stateless-uygulamalar">Stateful ve stateless uygulamalar</a><a href="../chapters/13-statefulset.html#neden-stateful-replikalari-yonetmek-daha-zor">Neden stateful replikaları yönetmek daha zor?</a><a href="../chapters/13-statefulset.html#sticky-identity-sabit-kimlik">Sticky identity: sabit kimlik</a><a href="../chapters/13-statefulset.html#depolama-ve-kalicilik">Depolama ve kalıcılık</a><a href="../chapters/13-statefulset.html#statefulset-her-seyi-sizin-yerinize-yapmaz">StatefulSet her şeyi sizin yerinize yapmaz</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/14-service.html">14. Service ve Cluster İçi Ağ</a></div><div class="nav-sub"><a href="../chapters/14-service.html#problem-ip-adresleri-hareketli-bir-hedeftir">Problem: IP adresleri hareketli bir hedeftir</a><a href="../chapters/14-service.html#service-nedir">Service nedir?</a><a href="../chapters/14-service.html#service-hangi-podlara-ve-hangi-porta-iletir">Service hangi pod&#x27;lara ve hangi porta iletir?</a><a href="../chapters/14-service.html#kube-proxy-serviceler-perde-arkasinda-nasil-calisir">kube-proxy: Service&#x27;ler perde arkasında nasıl çalışır?</a><a href="../chapters/14-service.html#uygulamali-kubectl-expose-ve-poddan-poda-iletisim">Uygulamalı: kubectl expose ve pod&#x27;dan pod&#x27;a iletişim</a><a href="../chapters/14-service.html#service-turleri">Service türleri</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/15-ingress.html">15. Ingress</a></div><div class="nav-sub"><a href="../chapters/15-ingress.html#external-service-yerine-ingress">External Service yerine Ingress</a><a href="../chapters/15-ingress.html#external-service-ve-ingress-manifestleri">External Service ve Ingress manifestleri</a><a href="../chapters/15-ingress.html#ingress-controller">Ingress Controller</a><a href="../chapters/15-ingress.html#minikubeda-uygulamali-dashboard-icin-ingress">Minikube&#x27;da uygulamalı: Dashboard için Ingress</a><a href="../chapters/15-ingress.html#default-backend">Default backend</a><a href="../chapters/15-ingress.html#gelismis-yonlendirme-senaryolari">Gelişmiş yönlendirme senaryoları</a><a href="../chapters/15-ingress.html#tls-https-yapilandirma">TLS (HTTPS) yapılandırma</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/16-network-policy.html">16. NetworkPolicy</a></div><div class="nav-sub"><a href="../chapters/16-network-policy.html#varsayilan-durum-herkes-herkesle-konusur">Varsayılan durum: herkes herkesle konuşur</a><a href="../chapters/16-network-policy.html#helikopter-ebeveyn-benzetmesi">Helikopter ebeveyn benzetmesi</a><a href="../chapters/16-network-policy.html#networkpolicy-manifesti-satir-satir">NetworkPolicy manifesti, satır satır</a><a href="../chapters/16-network-policy.html#uygulamali-once-default-deny-sonra-tek-bir-izin">Uygulamalı: önce default deny, sonra tek bir izin</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/17-helm.html">17. Helm</a></div><div class="nav-sub"><a href="../chapters/17-helm.html#helm-nedir">Helm nedir?</a><a href="../chapters/17-helm.html#helm-chart-yaml-dosyasi-paketi">Helm chart: YAML dosyası paketi</a><a href="../chapters/17-helm.html#templating-engine">Templating engine</a><a href="../chapters/17-helm.html#ayni-uygulamayi-farkli-ortamlara-dagitmak">Aynı uygulamayı farklı ortamlara dağıtmak</a><a href="../chapters/17-helm.html#chart-yapisi">Chart yapısı</a><a href="../chapters/17-helm.html#degerleri-ezmek-override">Değerleri ezmek (override)</a><a href="../chapters/17-helm.html#release-yonetimi-ve-helm-2-helm-3-farki">Release yönetimi ve Helm 2 / Helm 3 farkı</a></div></div><div class="nav-ch current"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/18-uygulamali-proje.html">18. Uygulamalı Proje: Web Uygulaması + MongoDB</a></div><div class="nav-sub"><a href="../chapters/18-uygulamali-proje.html#mimari">Mimari</a><a href="../chapters/18-uygulamali-proje.html#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a><a href="../chapters/18-uygulamali-proje.html#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a><a href="../chapters/18-uygulamali-proje.html#dayaniklilik-testleri">Dayanıklılık testleri</a><a href="../chapters/18-uygulamali-proje.html#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/19-ozet-ve-cheatsheet.html">19. Özet ve kubectl Cheat Sheet</a></div><div class="nav-sub"><a href="../chapters/19-ozet-ve-cheatsheet.html#tek-cumlede-kubernetes">Tek cümlede Kubernetes</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kavram-haritasi">Kavram haritası</a><a href="../chapters/19-ozet-ve-cheatsheet.html#nesneler-bir-bakista">Nesneler bir bakışta</a><a href="../chapters/19-ozet-ve-cheatsheet.html#kubectl-cheat-sheet">kubectl cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#helm-cheat-sheet">Helm cheat sheet</a><a href="../chapters/19-ozet-ve-cheatsheet.html#manifest-iskeleti-hafiza-karti">Manifest iskeleti (hafıza kartı)</a><a href="../chapters/19-ozet-ve-cheatsheet.html#altin-kurallar">Altın kurallar</a></div></div><div class="nav-ch"><div class="nav-row"><button class="nav-toggle" aria-label="Alt başlıklar">▸</button><a href="../chapters/20-kaynaklar-kapsam-matrisi.html">Ek. Kaynak Videolar ve Kapsam Matrisi</a></div><div class="nav-sub"><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#kaynak-videolar">Kaynak videolar</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#birlestirme-ilkesi">Birleştirme ilkesi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-1-kubernetes-simply-explained-nana">Video 1 — Kubernetes Simply Explained (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-2-kubernetes-explained-for-beginners-anton-putra">Video 2 — Kubernetes Explained for Beginners (Anton Putra)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-3-kubernetes-zero-to-hero-alta3-research">Video 3 — Kubernetes Zero to Hero (Alta3 Research)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#video-4-kubernetes-tutorial-for-beginners-nana">Video 4 — Kubernetes Tutorial for Beginners (Nana)</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#konu-video-matrisi">Konu × Video matrisi</a><a href="../chapters/20-kaynaklar-kapsam-matrisi.html#gorsellerin-listesi">Görsellerin listesi</a></div></div></nav></aside><main><article><span class="chapter-badge">Bölüm 18</span><h1 id="uygulamali-proje-web-uygulamasi-mongodb">Uygulamalı Proje: Web Uygulaması + MongoDB<a class="headerlink" href="#uygulamali-proje-web-uygulamasi-mongodb" title="Permanent link">#</a></h1>
+<p>Şimdiye kadar öğrendiğimiz her şeyi birleştirme zamanı. İki videoda neredeyse aynı mimaride iki uygulamalı proje var; tekrara düşmemek için onları tek bir projede birleştirdik:</p>
+<ul>
+<li><strong>Bölüm A</strong>: Nana'nın <strong>mongo-express + MongoDB</strong> kurulumu, minikube'da adım adım, çalıştırılabilir hâlde.</li>
+<li><strong>Bölüm B</strong>: Anton'un "team directory" uygulamasının <strong>production'a daha yakın iyileştirmeleri</strong> (namespace, kalıcı depolama, Recreate stratejisi, readiness probe, ConfigMap'ten <code>envFrom</code>) ve <strong>dayanıklılık testleri</strong> (ölçekleme, pod silme, veritabanını durdurma).</li>
+</ul>
+<div class="toc-local"><b>Bu bölümde</b><ul><li><a href="#mimari">Mimari</a></li><li><a href="#bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)</a></li><li><a href="#bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production&#x27;a bir adım daha yakın</a></li><li><a href="#dayaniklilik-testleri">Dayanıklılık testleri</a></li><li><a href="#yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?</a></li></ul></div>
+
+<h2 id="mimari">Mimari<a class="headerlink" href="#mimari" title="Permanent link">#</a></h2>
+<figure><img src="../assets/frames/v4-proje-bilesenleri.jpg" alt="Proje bileşenleri: MongoDB pod'u ve internal service'i; DB URL'sini tutan ConfigMap; DB kullanıcı adı ve parolasını tutan Secret; ortam değişkenleriyle yapılandırılan Mongo Express Deployment'ı. Toplam: 2 Deployment/Pod, 2 Service, 1 ConfigMap, 1 Secret." loading="lazy"><figcaption>Proje bileşenleri: MongoDB pod'u ve internal service'i; DB URL'sini tutan ConfigMap; DB kullanıcı adı ve parolasını tutan Secret; ortam değişkenleriyle yapılandırılan Mongo Express Deployment'ı. Toplam: 2 Deployment/Pod, 2 Service, 1 ConfigMap, 1 Secret.<span class="figsrc">Kaynak: Video 4 — TechWorld with Nana, “Kubernetes Tutorial for Beginners”, 1:17:30</span></figcaption></figure>
+<figure><img src="../assets/diagrams/proje-mimarisi.svg" alt="Proje mimarisi: tarayıcı → external service → mongo-express → internal service → MongoDB" loading="lazy"><figcaption>Proje mimarisi: tarayıcı → external service → mongo-express → internal service → MongoDB<span class="figsrc">Özel diyagram</span></figcaption></figure>
+<p>İsteğin yolculuğu: Tarayıcıdan gelen istek <strong>mongo-express'in external service</strong>'ine ulaşır → bu servis isteği <strong>mongo-express pod</strong>'una iletir → pod, <strong>MongoDB'nin internal service</strong>'ine bağlanır → internal service isteği <strong>MongoDB pod</strong>'una iletir → yanıt aynı yoldan geri döner.</p>
+<h2 id="bolum-a-mongo-express-mongodb-minikube">Bölüm A: mongo-express + MongoDB (minikube)<a class="headerlink" href="#bolum-a-mongo-express-mongodb-minikube" title="Permanent link">#</a></h2>
+<pre><code class="language-bash">minikube start
+kubectl get all        # yalnızca varsayılan &quot;kubernetes&quot; service'i
+</code></pre>
+<h3 id="1-secret">1. Secret<a class="headerlink" href="#1-secret" title="Permanent link">#</a></h3>
+<p>MongoDB'nin root kullanıcı adı ve parolası Deployment manifestine düz metin yazılmamalı; bunları bir Secret'ta tutuyoruz. Değerler base64 ile kodlanmalı:</p>
+<pre><code class="language-bash">echo -n 'username' | base64    # dXNlcm5hbWU=
+echo -n 'password' | base64    # cGFzc3dvcmQ=
+</code></pre>
+<pre><code class="language-yaml"># mongo-secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-secret
+type: Opaque
+data:
+  mongo-root-username: dXNlcm5hbWU=
+  mongo-root-password: cGFzc3dvcmQ=
+</code></pre>
+<pre><code class="language-bash">kubectl apply -f mongo-secret.yaml     # Deployment'tan ÖNCE oluşturulmalı!
+kubectl get secret
+</code></pre>
+<h3 id="2-mongodb-deployment-ve-internal-service">2. MongoDB Deployment ve internal service<a class="headerlink" href="#2-mongodb-deployment-ve-internal-service" title="Permanent link">#</a></h3>
+<p>Docker Hub'daki <code>mongo</code> image'ının dokümantasyonu, container'ın <strong>27017</strong> portunda dinlediğini ve root kullanıcısı için <code>MONGO_INITDB_ROOT_USERNAME</code> / <code>MONGO_INITDB_ROOT_PASSWORD</code> ortam değişkenlerini kullandığını söyler. Pratikte Deployment ve Service neredeyse her zaman <strong>birlikte</strong> olduğundan ikisini aynı dosyada <code>---</code> ile ayırarak yazıyoruz:</p>
+<pre><code class="language-yaml"># mongo.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-deployment
+  labels:
+    app: mongodb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo
+        ports:
+        - containerPort: 27017
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-username
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+spec:
+  selector:
+    app: mongodb            # pod label'ı ile eşleşir
+  ports:
+  - protocol: TCP
+    port: 27017             # service portu
+    targetPort: 27017       # containerPort ile eşleşmeli
+</code></pre>
+<pre><code class="language-bash">kubectl apply -f mongo.yaml
+kubectl get all
+kubectl get pod --watch                       # ContainerCreating → Running
+kubectl describe service mongodb-service      # Endpoints: &lt;pod-IP&gt;:27017
+kubectl get pod -o wide                       # endpoint IP'sinin pod'a ait olduğunu doğrulayın
+kubectl get all | grep mongodb                # yalnızca MongoDB ile ilgili nesneler
+</code></pre>
+<h3 id="3-configmap">3. ConfigMap<a class="headerlink" href="#3-configmap" title="Permanent link">#</a></h3>
+<p>mongo-express'in MongoDB'yi nerede bulacağını bilmesi gerekir. Veritabanı URL'si = <strong>internal service'in adı</strong>:</p>
+<pre><code class="language-yaml"># mongo-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-configmap
+data:
+  database_url: mongodb-service
+</code></pre>
+<h3 id="4-mongo-express-deployment-ve-external-service">4. mongo-express Deployment ve external service<a class="headerlink" href="#4-mongo-express-deployment-ve-external-service" title="Permanent link">#</a></h3>
+<p><code>mongo-express</code> image'ı <strong>8081</strong> portunda dinler ve MongoDB'ye bağlanmak için üç ortam değişkeni kullanır: kullanıcı adı ve parola (Secret'tan) ve sunucu adresi (ConfigMap'ten).</p>
+<pre><code class="language-yaml"># mongo-express.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-express
+  labels:
+    app: mongo-express
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-express
+  template:
+    metadata:
+      labels:
+        app: mongo-express
+    spec:
+      containers:
+      - name: mongo-express
+        image: mongo-express
+        ports:
+        - containerPort: 8081
+        env:
+        - name: ME_CONFIG_MONGODB_ADMINUSERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-username
+        - name: ME_CONFIG_MONGODB_ADMINPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-password
+        - name: ME_CONFIG_MONGODB_SERVER
+          valueFrom:
+            configMapKeyRef:
+              name: mongodb-configmap
+              key: database_url
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-express-service
+spec:
+  selector:
+    app: mongo-express
+  type: LoadBalancer        # external service: dış IP atanır
+  ports:
+  - protocol: TCP
+    port: 8081
+    targetPort: 8081
+    nodePort: 30000         # dış IP'nin portu: 30000-32767 arası
+</code></pre>
+<pre><code class="language-bash">kubectl apply -f mongo-configmap.yaml    # ConfigMap önce: Deployment ona referans veriyor
+kubectl apply -f mongo-express.yaml
+kubectl get pod
+kubectl logs &lt;mongo-express-pod&gt;         # &quot;Mongo Express server listening...&quot; ve &quot;Database connected&quot;
+kubectl get service
+# NAME                    TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)
+# mongodb-service         ClusterIP      10.96.12.34     &lt;none&gt;        27017/TCP
+# mongo-express-service   LoadBalancer   10.105.20.11    &lt;pending&gt;     8081:30000/TCP
+</code></pre>
+<p>İki fark göze çarpar:</p>
+<ul>
+<li><code>ClusterIP</code> (internal service için varsayılan) servise yalnızca <strong>dahili</strong> bir IP verir. <code>LoadBalancer</code> da dahili bir IP verir, ama ek olarak dış isteklerin geleceği <strong>harici bir IP</strong> de verir. Bu yüzden internal service'in yalnızca bir portu, external service'in ise <strong>iki portu</strong> (<code>8081:30000</code>) vardır; üçüncü portu (<code>nodePort</code>) bunun için tanımladık.</li>
+<li><code>EXTERNAL-IP</code> <strong><code>&lt;pending&gt;</code></strong>, çünkü minikube'dayız. Normal bir Kubernetes kurulumunda burada gerçek, public bir IP görürdünüz.</li>
+</ul>
+<pre><code class="language-bash">minikube service mongo-express-service   # external service'e bir URL atar ve tarayıcıyı açar
+</code></pre>
+<p>Tarayıcıda mongo-express sayfası açılır. Bir veritabanı oluşturun (ör. <code>test-db</code>): istek external service → mongo-express pod → <code>mongodb-service</code> → MongoDB pod yolunu izler ve sonuç geri döner.</p>
+<div class="admonition tip">
+<p class="admonition-title">Oluşturma sırası</p>
+<p><strong>Secret → MongoDB Deployment + Service → ConfigMap → mongo-express Deployment + Service.</strong> Referans verilen nesneler, onları kullanan Deployment'lardan önce var olmalıdır.</p>
+</div>
+<h2 id="bolum-b-productiona-bir-adim-daha-yakin">Bölüm B: Production'a bir adım daha yakın<a class="headerlink" href="#bolum-b-productiona-bir-adim-daha-yakin" title="Permanent link">#</a></h2>
+<p>Bölüm A çalışıyor ama birkaç zayıf noktası var: her şey <code>default</code> namespace'inde, MongoDB verisi pod silinince kayboluyor, uygulama veritabanı hazır olmadan trafik alabiliyor. Anton'un "team directory" örneği bunları düzeltir: bir web uygulaması (<code>webapp</code>, port 8080) ekip üyelerinin kayıtlarını MongoDB'de saklar.</p>
+<h3 id="namespace">Namespace<a class="headerlink" href="#namespace" title="Permanent link">#</a></h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: Namespace
+metadata:
+  name: crash-course
+</code></pre>
+<p>Tüm nesneler <code>crash-course</code> namespace'inde. Böylece başka bir ekip kendi namespace'inde kendi <code>webapp</code>'ini çalıştırabilir ve biz kendi nesnelerimizi <strong>birlikte listeleyip silebiliriz</strong>. <code>mongodb</code> kısa adı da bu sayede çalışır: aynı namespace içinden DNS onu bulur.</p>
+<h3 id="bes-dosya-yedi-nesne">Beş dosya, yedi nesne<a class="headerlink" href="#bes-dosya-yedi-nesne" title="Permanent link">#</a></h3>
+<pre><code class="language-yaml"># app-config.yaml — ConfigMap: spec yok, yalnızca data
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: crash-course
+data:
+  MONGO_HOST: mongodb            # veritabanı service'inin adı
+  MONGO_DB: team_directory       # açılacak veritabanı
+</code></pre>
+<pre><code class="language-yaml"># mongo-secret.yaml — stringData: değerler düz metin; bu dosya Secret kadar özen ister!
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongo-secret
+  namespace: crash-course
+type: Opaque
+stringData:
+  MONGO_USERNAME: admin
+  MONGO_PASSWORD: change-me
+</code></pre>
+<pre><code class="language-yaml"># mongodb.yaml — PVC + Deployment + Service
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-data
+  namespace: crash-course
+spec:
+  accessModes: [&quot;ReadWriteOnce&quot;]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  namespace: crash-course
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate            # iki MongoDB pod'u asla aynı veri dosyalarını paylaşmamalı
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:7
+        ports:
+        - containerPort: 27017
+        env:                  # depolama boşken bu hesapla bir yönetici oluşturulur
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef: {name: mongo-secret, key: MONGO_USERNAME}
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: mongo-secret, key: MONGO_PASSWORD}
+        volumeMounts:
+        - name: data
+          mountPath: /data/db  # MongoDB verisinin klasörü
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: mongo-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: crash-course
+spec:
+  selector:
+    app: mongodb
+  ports:
+  - port: 27017
+    targetPort: 27017
+</code></pre>
+<pre><code class="language-yaml"># webapp.yaml — Deployment + Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp
+  namespace: crash-course
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webapp
+  template:
+    metadata:
+      labels:
+        app: webapp
+    spec:
+      containers:
+      - name: webapp
+        image: team-directory        # uygulama kodundan build ettiğimiz image
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: app-config         # her key bir ortam değişkeni olur
+        env:
+        - name: MONGO_USERNAME
+          valueFrom:
+            secretKeyRef: {name: mongo-secret, key: MONGO_USERNAME}
+        - name: MONGO_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: mongo-secret, key: MONGO_PASSWORD}
+        readinessProbe:
+          httpGet:
+            path: /readyz            # yalnızca MongoDB yanıt verirse &quot;hazırım&quot; der
+            port: 8080
+          initialDelaySeconds: 2     # ilk kontrol container başladıktan 2 sn sonra
+          periodSeconds: 3           # sonra her 3 sn'de bir
+          timeoutSeconds: 3          # 3 sn içinde yanıt yoksa başarısız
+          failureThreshold: 1        # tek başarısızlık pod'u Not Ready yapar
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp
+  namespace: crash-course
+spec:
+  selector:
+    app: webapp
+  ports:
+  - port: 80            # standart web portu
+    targetPort: 8080    # Ready pod'lardan birinin 8080'ine
+</code></pre>
+<p>Beş dosya; <strong>yedi nesne</strong>: ConfigMap, Secret, PVC ve MongoDB ile uygulama için birer Deployment ve Service (artı namespace).</p>
+<div class="admonition note">
+<p class="admonition-title">Örnek image</p>
+<p><code>team-directory</code>, videodaki örnek uygulamanın kendi image'ıdır. Kendi denemenizde, <code>/readyz</code> endpoint'i sunan herhangi bir web uygulamasını kullanabilirsiniz; manifestlerin yapısı aynı kalır.</p>
+</div>
+<h3 id="uygulamak-ve-durumu-izlemek">Uygulamak ve durumu izlemek<a class="headerlink" href="#uygulamak-ve-durumu-izlemek" title="Permanent link">#</a></h3>
+<pre><code class="language-bash">kubectl apply -f namespace.yaml
+kubectl apply -f app-config.yaml -f mongo-secret.yaml -f mongodb.yaml -f webapp.yaml
+# configmap/app-config created ... (created = API server kabul edip sakladı; &quot;Ready&quot; değil!)
+kubectl get deploy,rs,pods,pvc,pv -n crash-course
+</code></pre>
+<p>Controller'lar bizim yazmadığımız nesneleri oluşturur: her Deployment için bir <strong>ReplicaSet</strong>, her ReplicaSet için bir <strong>pod</strong> ve <code>mongo-data</code> claim'ine bağlanan bir <strong>PersistentVolume</strong>. Önce MongoDB pod'u Ready olur; MongoDB yanıt verdiğinde uygulama pod'u onu izler.</p>
+<pre><code class="language-bash">kubectl port-forward -n crash-course service/webapp 8080:80   # geçici geliştirme bağlantısı
+# Tarayıcıda http://localhost:8080 → &quot;Sam Taylor, Platform Engineer&quot; ve &quot;Alex Kim, SRE&quot; kayıtlarını ekleyin
+</code></pre>
+<p><code>kubectl port-forward</code> Service adını <strong>yalnızca bir kez</strong>, pod'larından birini seçmek için kullanır; sonra her isteği API server üzerinden <strong>o tek pod'a</strong> taşır.</p>
+<h2 id="dayaniklilik-testleri">Dayanıklılık testleri<a class="headerlink" href="#dayaniklilik-testleri" title="Permanent link">#</a></h2>
+<h3 id="test-1-olceklendirme">Test 1: Ölçeklendirme<a class="headerlink" href="#test-1-olceklendirme" title="Permanent link">#</a></h3>
+<p><code>webapp.yaml</code>'da <code>replicas: 1</code> → <code>2</code> yapıp yeniden uygulayın:</p>
+<pre><code class="language-bash">kubectl apply -f webapp.yaml
+kubectl get rs,pods -n crash-course
+kubectl get endpoints webapp -n crash-course    # iki ready endpoint
+</code></pre>
+<p>Yalnızca sayı değişti, template değil; bu yüzden <strong>yeni bir ReplicaSet yok</strong>: Deployment mevcut ReplicaSet'in istenen sayısını 2'ye çıkarır, ReplicaSet bir pod daha oluşturur.</p>
+<h3 id="test-2-bir-podu-bilerek-silmek">Test 2: Bir pod'u bilerek silmek<a class="headerlink" href="#test-2-bir-podu-bilerek-silmek" title="Permanent link">#</a></h3>
+<pre><code class="language-bash">kubectl delete pod -n crash-course &lt;port-forward'un-seçtiği-webapp-pod'u&gt;
+kubectl get pods -n crash-course -w
+</code></pre>
+<ul>
+<li>ReplicaSet yeni adlı (ve bu çalıştırmada yeni IP'li) bir yedek oluşturur.</li>
+<li>Service <strong>adını ve cluster IP'sini korur</strong>. Silinen pod ready endpoint'lerden çıkar; diğer uygulama pod'u hizmet vermeye devam eder. Yedek pod hemen listelenir ama <strong>not ready</strong> olarak; readiness probe geçince ready endpoint'lere katılır.</li>
+<li><strong>Port-forward silinen pod'a bağlıydı</strong>: sessizce çalışmaya devam eder ama bir sonraki istek başarısız olur ve <code>lost connection to pod</code> raporlar. Yeniden başlatırsınız, yine bir pod seçer. Kullanıcılar hiçbir zaman ona bağımlı değildir.</li>
+<li>Sam'in kaydı değişmedi: uygulama pod'unda değil, MongoDB'de yaşıyor.</li>
+</ul>
+<h3 id="test-3-veritabanini-durdurmak">Test 3: Veritabanını durdurmak<a class="headerlink" href="#test-3-veritabanini-durdurmak" title="Permanent link">#</a></h3>
+<pre><code class="language-bash">kubectl scale deployment mongodb -n crash-course --replicas=0   # pod'u silmek yerine ölçeği sıfıra indir
+kubectl get pods -n crash-course
+# webapp-...   0/1   Running   0   ← Running ama Ready DEĞİL, yeniden başlatma yok
+kubectl get endpoints webapp -n crash-course    # boş: trafik gönderilecek pod yok
+</code></pre>
+<p>Neden pod'u silmek yerine ölçeği sıfıra indirdik? <strong>Recreate</strong> yalnızca <strong>güncellemeleri</strong> sıralar; silinen bir pod'un yedeği, eskisi durmadan başlayabilirdi ve iki MongoDB pod'u asla aynı veri dosyalarını paylaşmamalıdır. Ölçek sıfırlanınca MongoDB pod'u tamamen durur. İki uygulama pod'u da <strong>yeniden başlatılmadan</strong> çalışmaya devam eder, ama readiness probe'ları başarısız olur (MongoDB yanıt vermiyor); böylece Service'in ready endpoint'lerinden çıkarlar.</p>
+<pre><code class="language-bash">kubectl scale deployment mongodb -n crash-course --replicas=1
+</code></pre>
+<p>ReplicaSet <strong>yeni adlı</strong> yeni bir MongoDB pod'u oluşturur. MongoDB yanıt verince <strong>aynı iki uygulama pod'u</strong> yeniden Ready olur. Sam'in kaydı değişmeden, Alex'in yanında geri gelir.</p>
+<h2 id="yedekler-eskisinin-yerini-nasil-aldi">Yedekler eskisinin yerini nasıl aldı?<a class="headerlink" href="#yedekler-eskisinin-yerini-nasil-aldi" title="Permanent link">#</a></h2>
+<p>Her yedeğin adı yeniydi. Peki her biri eskisinin yerini nasıl aldı? Beş YAML dosyasının <strong>hiçbiri belirli bir pod'u adlandırmaz</strong>. Label, ConfigMap ve Secret referansları <strong>pod template'lerinde</strong> yaşar; veritabanının template'i ise kendi dosyasında kendi nesnesi olan <code>mongo-data</code> claim'ini adlandırır. Böylece her yedek, template'inde ne varsa onunla başlar:</p>
+<table>
+<thead>
+<tr>
+<th>Soru</th>
+<th>Cevap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uygulama nasıl geri geliyor?</td>
+<td>ReplicaSet uygulamanın template'inden yeni bir pod yapar; referanslar ona aynı ayarları verir, yine <code>mongodb</code>'ye bağlanır.</td>
+</tr>
+<tr>
+<td>Ona hâlâ nasıl ulaşıyoruz?</td>
+<td>Yeni pod <code>app: webapp</code> label'ını taşır; <code>webapp</code> Service'i onu bulur ve Ready olunca trafik gönderir.</td>
+</tr>
+<tr>
+<td>Sam'in kaydına ne oluyor?</td>
+<td>Yeni veritabanı pod'u <strong>aynı claim'i</strong> mount eder; Sam Taylor hâlâ oradadır.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Bu bir production tasarımı değildir</p>
+<p>Örneğimiz tek node'da tek bir yerel veritabanıdır. Production'da yedekleme, replikasyon ve uzak depolama gerekir (<a href="12-volume-kalici-depolama.html">Bölüm 12</a>, <a href="13-statefulset.html">Bölüm 13</a>).</p>
+</div><nav class="pager"><a class="prev" href="17-helm.html"><small>← Önceki bölüm</small>Helm</a><a class="next" href="19-ozet-ve-cheatsheet.html"><small>Sonraki bölüm →</small>Özet ve kubectl Cheat Sheet</a></nav><footer class="site">Kubernetes Türkçe Rehber · 4 videodan derlenmiş, tekrarsız eğitim içeriği</footer></article></main><div id="lightbox"><div class="lb-inner"></div><div class="lb-cap"></div></div>
+<button class="icon-btn" id="backtop" title="Başa dön">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
